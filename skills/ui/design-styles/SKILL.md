@@ -8,14 +8,17 @@ description: "Design style catalog: minimalism, maximalism, Swiss design, brutal
 
 ## What this skill owns
 
-A catalog of design styles. Use it to pick a direction before building. Pair it with ui/ui-theme-picker for tokens and ui/refero-design for references.
+A catalog of design styles. **Selected in Phase 1c of the ui-core pipeline** — before typography and token generation. Use it to pick a visual direction. Pair it with ui/ui-theme-picker for tokens and ui/refero-design for reference-locked direction.
 
-## How to use this catalog
+## How to use this catalog (in the pipeline)
 
-1. Name the product, audience, and tone.
-2. Pick two or three candidate styles from the list.
-3. Check the "avoid" notes to rule out bad fits.
-4. Lock one style and stay consistent.
+**Step 1 — Phase 1c of ui-core:** Pick 2-3 candidate styles from the list.
+
+**Step 2 — Check "avoid" notes:** Rule out bad fits for the product type.
+
+**Step 3 — Lock one style:** Stay consistent. Do not average multiple styles into a safe middle.
+
+**Step 4 — Output to ui-core:** Provide the style family name, north star visual thesis, and do/don't rules. ui-core uses this to constrain the token generation and prevent drift.
 
 ## The styles
 
@@ -193,10 +196,22 @@ Best for: craft, wellness, slow brands. Avoid for tech-forward products.
 - Brutalism with luxury typography. They fight.
 - Bento grid with editorial. Grids clash with columns.
 
-## Related skills
+## Pipeline integration rules
 
-- ui/ui-theme-picker: tokens and theme selection
-- ui/refero-design: reference-based direction
-- ui/taste-skill: frontend taste and anti-slop
-- ui/anti-vibecode: design anti-patterns
-- ui/typography-picker: font pairing
+**ui-core Phase 1c locks exactly one style** before proceeding to:
+- typography-picker (Phase 1b — but refero-design Phase 1a runs first)
+- ui-theme-picker token generation (Phase 1d)
+- anti-vibecode review (Phase 2a)
+
+The locked style provides:
+- Visual thesis (mood, density, structure)
+- Do/don't rules (prevents token drift)
+- Allowed palette range (constrains ui-theme-picker accent choice)
+- Allowed radius/shadow policy (constrains component design)
+
+**Related skills**
+
+- ui/ui-theme-picker: tokens and theme selection (runs after design-styles locks one style)
+- ui/refero-design: reference-based direction (runs before design-styles in Phase 1a)
+- ui/anti-vibecode: design anti-patterns (runs after design-styles in Phase 2a)
+- ui/typography-picker: font pairing (runs after refero-design in Phase 1a-b)

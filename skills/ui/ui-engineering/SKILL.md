@@ -251,13 +251,31 @@ Before ANY code, ask these. One round. Get answers.
 
 ## Phase 1: Direction & Tokens (Load `ui` + `house-style`)
 
-- `house-style` = law (philosophy, restraint, no purple slop)
-- `ui` skill runs: Pick direction → Design system → Build screen → Verify
-- Output: palette, type pairing, spacing, radius, shadow, motion character
+1. **\`refero-design\`** Phase 1a — Style research → visual direction + reference lock
+   - Output: primary style, preserved traits, token roles, media strategy
+   - *ui-core requires this before any visual decisions*
 
-**Token budget (constraint):**
+2. **\`design-styles\`** Phase 1c — Lock one aesthetic from the catalog
+   - Output: style family, north star thesis, do/don't rules
+   - *Constrains typography and token generation to prevent drift*
+
+3. **\`typography-picker\`** Phase 1b — Type family, fluid scale, wiring
+   - Output: type scale CSS variables, font pairing with rationales, variable font wiring
+   - *Feeds into ui-theme-picker token generation*
+
+4. **\`ui-theme-picker\`** Phase 1d — Token output (the single source of truth)
+   - Output: Tailwind config, CSS custom properties, theme provider setup
+   - *Receives type scale from typography-picker, constraints from design-styles*
+   - **This is the pipeline's token output — all subsequent skills use these tokens**
+
+5. **\`house-style\`** = law (philosophy, restraint, no purple slop)
+   - Enforces: no purple slop, one accent, whitespace over borders/shadows,
+     real type hierarchy, bought-not-generated check
+
+**Token budget (constraint, enforced by house-style):**
 - 1 accent color, 1 gray family, 1 radius scale, 1 icon family, 1 stroke weight, 1 motion curve family
 - To add somewhere, remove elsewhere
+- Tokens light/dark variants from ui-theme-picker output
 
 ---
 

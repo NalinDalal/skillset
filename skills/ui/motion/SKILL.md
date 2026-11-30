@@ -21,36 +21,75 @@ rebuild.
   springs, no entrances, no parallax.
 - This skill wins over any synced skill that talks about animation.
   house-style wins over both.
+- **One motion per event** — Only the element carrying the change animates.
+  The rest update instantly. Two springs at once read as glitch.
+- **Micro-interactions communicate "what happened?"** — If motion doesn't
+  communicate state, hierarchy, or action, it's decorative and should be
+  removed, not kept for "polish."
 
 > **Related skills:** [`pick-ui-library`](../pick-ui-library/SKILL.md) for motion library recommendations (motion.dev, GSAP). [`ui`](../ui/SKILL.md) for the full UI process where motion is one phase. Load `house-style` + this skill for motion work; add `ui` when motion is part of a broader UI task.
->
+
 > **Reference:** [transitions.dev](http://transitions.dev) — curated collection of copy-paste CSS transitions & micro-interactions. Use for inspiration and ready-made snippets that follow the rules above.
 
-## Name it (when you cannot say what you want)
+> **Connected in pipeline:** Motion is Phase 2c. ui-core selects motion patterns during build; impeccable detects anti-patterns in real-time; verify gate checks motion at breakpoints and reduced motion.
 
-Reverse lookup: you describe the feeling, this names the effect.
+## Motion Patterns Cookbook
 
-| You say | It is |
-|---|---|
-| "The bouncy thing when a popover opens" | Pop in: scale from 0.95 to 1 plus fade, slight overshoot |
-| "Bounces at the edge of the screen when I scroll past the end" | Rubber-banding |
-| "The card glides into the next column" | Layout transition (shared element) |
-| "Items arrive one after another" | Stagger |
-| "Old image fades out as the new one fades in" | Crossfade |
-| "The button squishes when I press it" | Press feedback: scale to 0.97 on press, spring back |
-| "A sheet slides up from the bottom with blur behind" | Sheet presentation |
-| "The icon reshapes between states" | Icon morph — use [morphicons](https://morphicons.com/) for SVG→SVG spring morphs |
-| "The header shrinks while I scroll" | Scroll-aware collapse |
-| "Rows slide away when I dismiss them" | Collapse dismissal |
-| "The thing follows my cursor with a lag" | Magnetic cursor spring |
-| "The list counts up when it loads" | Count-up plus bar fill |
-| "Ghost bars shimmer while loading" | Skeleton shimmer |
-| "The click ripples out" | Ripple |
-| "An infinite rotating banner" | Marquee (banned: it loops forever) |
-| "Layers move at different speeds while scrolling" | Parallax (banned by default) |
+A catalog of 10 purposeful micro-interactions, grouped by function. Select
+exactly one pattern per interaction event; never stack multiple spring-driven
+effects on the same element.
 
-If the table misses it, say it plainly: what comes from where, what it
-does, how long. Plain words beat jargon.
+### Category A: Tactile Feedback
+
+The user needs to feel that their action registered. Feedback is immediate,
+physical, and quiet.
+
+| Pattern | Implementation | Use Case | Anti-Pattern |
+|---|---|---|---|
+| **1. scale from 0.97** | `transform: scale(0.97)` on mousedown, spring return `cubic-bezier(0.16, 1, 0.3, 1)` 150ms max | Buttons, links, tappable areas | Scaling >150ms feels slow; scaling both up+down reads as glitch |
+| **2. press feedback** | `transform: scale(0.97)` + brief color deepen 0.2s, instant return | Form submit CTAs, primary actions | Color change >300ms without reason; no return to original state |
+
+### Category B: Spatial Movement
+
+The user needs to understand position change. Movement is directional, smooth,
+and respects spatial continuity.
+
+| Pattern | Implementation | Use Case | Anti-Pattern |
+|---|---|---|---|
+| **3. directional slides** | `transform: translateX()` or `translateY()` based on swipe vector; `swipeDirections` override; 200-400ms | Image carousel, drawer navigation, tab switching | Slide direction opposite to swipe; slide distance unrelated to gesture |
+| **4. smooth height:auto** | `transition: height 300ms ease-out` with `overflow: hidden`; height: 0 → target height | Expandable cards, accordions, toggle panels | `height: auto` without explicit transition; using `max-height` without reason |
+
+### Category C: State Communication
+
+The user needs to know "what happened?" after an action. Communication is
+clear, brief, and hierarchical.
+
+| Pattern | Implementation | Use Case | Anti-Pattern |
+|---|---|---|---|
+| **5. shake on error** | `transform: translateX(-10px) translateX(10px) translateX(-5px) → 0` + fade 200ms; **no audio, no haptic** (per rule) | Form validation error, destructive action failure | Shake >200ms; adding audio/haptic (reads as alarm, not feedback) |
+| **6. transform, not left** | Animate `transform: translateX()/translateY()/scale/` never `left`/`top`/`margin`/`padding` | Any UI position change | Animating `left`, `top`, `margin`, `padding` — triggers layout thrash |
+
+### Category D: Physical Interactions
+
+The user expects physics-consistent response. Springs are natural; easing curves
+are reserved for non-feedback transitions.
+
+| Pattern | Implementation | Use Case | Anti-Pattern |
+|---|---|---|---|
+| **7. velocity spring** | Spring tension based on drag velocity: fast drag = stiffer spring; `stiffness: 400, damping: 30`; coast to rest | Drag-to-reorder, photo crop resize, carousel swipe | Fixed spring regardless of gesture speed; spring that never settles |
+| **8. rubber banding** | Edge bounce with overshoot, then settle; `overscroll-behavior: contain` custom spring back; "banned by default" | Scroll past end of list, image grid edge, carousel boundary | Rubber banding on every scroll; rubber banding that doesn't settle; using without justification |
+
+### Category E: Environmental Interactions
+
+The user is aware of the broader context. Interactions respect the page, other
+elements, and user preferences.
+
+| Pattern | Implementation | Use Case | Anti-Pattern |
+|---|---|---|---|
+| **9. instant theme switch** | CSS variable swap on `:root[data-theme]`; 0.3s fade transition on non-interactive elements only | Light/dark mode toggle, system preference sync | `filter: invert()` — inverts everything including images/text; non-zero transition on interactive theme toggle |
+| **10. tooltip skip delay** | `mousenter` → setTimeout 300ms; `mouseleave` → clearTimeout; never on keyboard focus | Hover rich text, image captions, sparse UI | Tooltip on every mousemove; tooltip delay <150ms (feels broken); tooltip on keyboard-triggered focus |
+
+---
 
 ## Decide (before writing any code)
 
@@ -61,11 +100,14 @@ Ask in order. The first no stops the work.
 2. How often? Rare moments (monthly, first visit) can carry motion.
    Daily interactions get subtle and fast. Anything used hundreds of
    times a day gets none. Keyboard-initiated actions never animate.
-3. One motion per event. Pick the element that carries the change. The
+3. **One motion per event.** Pick the element that carries the change. The
    rest update instantly. Two springs at once read as glitch.
-4. Cut anything decorative: scroll-jacking, parallax, staggered
-   entrances on every load, confetti, idle pulses. Purple slop that
-   moves. Say no and go calmer.
+4. Does this micro-interaction communicate "what happened?" If not, remove it.
+   Hover = 1 layer. Click = 2 layers (visual + audio). Destructive = 3
+   layers (visual + audio + haptic) — **haptic forbidden** per constraint.
+5. Cut anything decorative: scroll-jacking, parallax, staggered entrances
+   on every load, confetti, idle pulses. Purple slop that moves. Say no
+   and go calmer.
 
 ## Build
 
@@ -88,115 +130,74 @@ Decide in this order.
    and quieter than entrances.
 7. **Reduced motion.** Every animation also ships without it: the state
    change is instant when the user asks for less.
+8. **One motion per event.** Only the element carrying the change
+   animates. Rest update instantly.
 
-Crib sheet for the common jobs:
+Crib sheet for the common jobs (from the cookbook):
 
-- Press: scale 0.97 on press, spring back on release, under 150ms.
-- Toggle: thumb springs along the track, 200ms.
-- Expanding card: shared-element transition, image re-frames, 250ms.
-- Modal: fade plus scale 0.95 to 1, 200ms in, 150ms out.
-- Sheet: slides from its origin with a spring, 250ms, blur behind.
-- List reorder: layout transition, 200ms, items stagger 20ms.
-- Skeleton: shimmer only while loading, never on loop after load.
+- **Press:** scale 0.97 on press, spring back on release, under 150ms.
+  - Visual: `transform: scale(0.97)` + `transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1)`
+- **Toggle:** thumb springs along the track, 200ms.
+  - Visual: `transform: translateX(calc(var(--track-width) * 0.5))` + spring
+- **Directional slide:** swipe vector → `transform: translateX(var(--swipe-distance))`; 200-400ms
+- **Expanding card:** shared-element transition, image re-frames, 250ms.
+  - Visual: shared element transition + image reframe
+- **Smooth height:auto:** `height: transition: height 300ms ease-out`; `overflow: hidden`
+- **Shake on error:** `transform: translateX(-10px) translateX(10px) translateX(-5px) → 0` + fade 200ms
+- **Velocity spring:** `transition: transform 200ms spring` with stiffness/damping based on drag velocity
+- **Rubber banding:** Custom spring animation on edge bounce; `overscroll-behavior: contain`; settle to rest
+- **Instant theme switch:** CSS variable swap on `:root[data-theme="dark"]`; 0.3s fade on non-interactive only
+- **Tooltip skip delay:** setTimeout 300ms on mouseenter; clearTimeout on mouseleave
 
-### Micro-interactions are multi-sensory
+### Micro-interaction layers catalog (updated)
 
-Every interaction has up to three layers. Pick what the moment needs:
-
-| Layer | Tool | When |
-|-------|------|------|
-| **Visual** | CSS spring, morphicons | Always — this is the primary feedback |
-| **Audio** | quiet-fx | Confirming actions: clicks, toggles, submits, deletes |
-| **Haptic** | `navigator.vibrate(ms)` | Mobile: toggles, destructive actions, long-press confirm |
-
-**Examples:**
-
-- **Send button:** Visual (scale 0.95→1 spring) + Audio (soft pop) + Haptic (10ms)
-- **Toggle switch:** Visual (thumb spring) + Audio (quiet snap) + Haptic (5ms)
-- **Delete:** Visual (fade out) + Audio (dull knock) + Haptic (50ms, stronger)
-- **Hover:** Visual only. No sound, no haptic. Hover is exploration, not commitment.
-- **Toast appear:** Visual (slide up + fade) + Audio (gentle chime). No haptic — it's informational, not interactive.
-
-**Rule:** The more consequential the action, the more layers. Hover = 1 layer. Click = 2. Destructive = 3. If someone notices the sound, it's too loud. If the haptic is longer than 50ms, it's an alarm, not feedback.
+| Action | Visual Layer | Audio Layer | Haptic Layer | When |
+|---|---|---|---|---|
+| Press feedback | Scale 0.97 → 1, spring | Click pop | **Forbidden** | Buttons, links, interactive elements |
+| Hover highlight | Scale + color on target, dim others | None | None | Cards, list items, rows — exploration, not commitment |
+| Focus ring | 2px solid primary, offset | None | None | Inputs, buttons, keyboard navigation |
+| Loading skeleton | Shimmer animate, stops on load | None | None | Async content — never loop after load |
+| Success state | Fade + slide up | **Forbidden** | None | Form submission, action completion |
+| Error state | Shake + fade | **Forbidden** | None | Form error, destructive action |
+| Toggle switch | Thumb spring along track | **Forbidden** | Vibrate 5ms | Toggles, on/off controls |
+| Pagination wraparound | Fade + slide carousel | None | None | Carousels, paginated lists |
+| Staggered entrance | Fade + translate per child | None | None | Page load, modal open — max 3s total |
+| Active card highlight | Grow + blur others | None | None | Feature cards, testimonials |
+| Focus trap exit | Instant Escape dismissal | None | None | Modals, drawers, popovers |
+| Theme toggle | Smooth 0.3s fade, remember preference | **Forbidden** | None | Light/dark mode switch |
+| Velocity spring | Spring based on drag velocity | None | None | Drag interactions, resize |
+| Rubber banding | Edge bounce + settle | None | None | Scroll past edge, grid boundary |
+| Instant theme switch | CSS var swap | **Forbidden** | None | System preference sync |
+| Tooltip skip delay | 300ms delay on hover | **Forbidden** | None | Hover rich text, captions |
 
 ## Review (a piece of work)
 
 Default to flagging. Approve only what passes review. Check in this order:
 
 1. Purpose: does it answer "what happened?" If not, flag for removal.
-2. Speed: it passes unnoticed. If you noticed it, it
-   is slow.
-3. Physics: spring feel, no `ease-in-out`, no `linear` outside progress
-   bars.
-4. Quiet: one motion per event, nothing loops, nothing announces
-   itself.
+2. Speed: it passes unnoticed. If you noticed it, it is slow.
+3. Physics: spring feel, no `ease-in-out`, no `linear` outside progress bars.
+4. Quiet: one motion per event, nothing loops, nothing announces itself.
 5. Interruption: nothing queues, nothing waits.
 6. Exits: present, faster than entrances.
-7. Reduced motion: implemented, not just mentioned.
-8. Properties: `transform` and `opacity` only. Anything else is a flag
-   and needs a reason.
+7. Reduced motion: implemented, not just mentioned. State change is instant.
+8. Properties: `transform` and `opacity` only. Anything else is a flag and needs a reason.
+9. One motion per event. Only the element carrying the change animates.
+10. **No audio or haptic** unless the action is explicitly designed for it and approved.
 
-Each flag lists: what, where, why, and the exact value that replaces
-it.
+Each flag lists: what, where, why, and the exact value that replaces it.
 
 ## Audit (a codebase or a screen)
 
 Read-only. Survey everything that moves, then hand back:
 
 1. Places that animate but must not, each with the reason.
-2. Places that must animate but do not, only where a user would wait
-   or wonder.
-3. For every yes: the exact motion another agent can implement without
-   asking (property, curve, duration, interruption, exit).
+2. Places that must animate but do not, only where a user would wait or wonder.
+3. For every yes: the exact motion another agent can implement without asking (property, curve, duration, interruption, exit).
 4. Priority order: fix what feels broken first, then what feels flat.
 
 Reject loudly: decorative, looped, scroll-jacked. They do not get
 motion, they get removal.
-
-## The physical grammar to match
-
-The products that feel expensive (Apple, Linear, Stripe) share a
-physical grammar. Match it, do not invent your own:
-
-- Springs for anything interactive. Timed curves only for
-  non-feedback transitions.
-- Sheets and drawers are draggable. Release mid-drag either settles or
-  dismisses, driven by velocity.
-- A fling keeps gliding and coasts to rest.
-- The current gesture interrupts the last motion cleanly.
-- Depth comes from use, not decoration. Slight scale and blur for layers,
-  never shadows and bevels pretending to be 3D.
-- Feedback returns along the same path it came: what rose from the
-  bottom dismisses toward the bottom.
-
-## Tooling notes
-
-- Tailwind utilities for duration and easing. Arbitrary
-  `ease-[cubic-bezier(...)]` for springs.
-- CSS transitions beat keyframes when interruption matters, which is
-  nearly always.
-- A motion library (motion.dev, GSAP) only when gestures get complex.
-   Most micro work is plain CSS.
-- **Icon morphing:** Use [morphicons](https://morphicons.com/) for
-   icon→icon transitions (hamburger↔X, play↔pause, chevron states).
-   6.5KB, zero deps, spring physics, works with Lucide/Tabler/Heroicons.
-   Install: `npm i morphicons`. Import as data (`d` attribute), not
-   components.
-- **Audio feedback:** Use
-   [quiet-fx](https://github.com/nicmcphee/quiet-fx) for subtle UI
-   sounds (clicks, pops, chimes, snaps). Creates one `SoundPlayer` per
-   mount, fire-and-forget `play()`, dispose on unmount. Layer with
-   visual motion — the sound confirms what the eye just saw. Never
-   await `play()`, never gate logic on it.
-   ```ts
-   import { createQuietSound } from './quiet';
-   // One per component. Dispose on unmount.
-   const { play, dispose } = createQuietSound();
-   // In handler: play() fires async, don't await
-   onClick={() => { play(); doAction(); }}
-   ```
-- Test on the weakest device you have. If it stutters, delete the
-   animation, not the test.
 
 ## Origin
 

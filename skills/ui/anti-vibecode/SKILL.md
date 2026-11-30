@@ -1,14 +1,18 @@
 ---
 name: anti-vibecode
-version: 1.0.0
-description: "Avoid the vibecoded look: 30 design anti-patterns that make a site feel AI-generated. Covers harsh gradients, Lucide icons, pure white backgrounds, rainbow colors, drop shadows, three feature cards, emojis, liquid glass, em dashes, default fonts, colored left stripes, fake testimonials, bento grids, terminal windows, 'it's not X, it's Y', checkmark bullets, three pricing tiers, no demos, soft corners, purple and black, missing skeletons, radial orbs, dot grids, sparkle icons, animated arrows, missing TOS, missing privacy policy, hover animations, neon colors, basic pastels. Use when the user asks 'why does my site look vibecoded', 'avoid AI slop', 'make it not look AI generated', 'design anti-patterns', or 'what makes a site look generic'."
+version: 2.0.0
+description: "Avoid the vibecoded look: 30 design anti-patterns that make a site feel AI-generated. Covers harsh gradients, Lucide icons, pure white backgrounds, rainbow colors, drop shadows, three feature cards, emojis, liquid glass, em dashes, default fonts, colored left stripes, fake testimonials, bento grids, terminal windows, 'it's not X, it's Y', checkmark bullets, three pricing tiers, no demos, soft corners, purple and black, missing skeletons, radial orbs, dot grids, sparkle icons, animated arrows, missing TOS, missing privacy policy, hover animations, neon colors, basic pastels. Use when the user asks 'why does my site look vibecoded', 'avoid AI slop', 'make it not look AI generated', 'design anti-patterns', or 'what makes a site look generic'. Connects into ui-core pipeline as Phase 2a review pass."
 ---
 
 # SOP: Avoid the Vibecoded Look
 
 ## What this skill owns
 
-Thirty anti-patterns. Each one signals an AI-generated site. Avoid them, or fix them when you find them. This is a "do not" list, not a style guide. Pair it with ui/refero-design for positive direction.
+Thirty anti-patterns. Each one signals an AI-generated site. Avoid them, or fix them when you find them. This is a "do not" list, not a style guide. **Runs as Phase 2a review pass in the ui-core pipeline** — after first draft, before motion and polish. Pair with refero-design for positive direction.
+
+## How to run in the pipeline
+
+ui-core invokes this as a review pass after Phase 2b (build) and before Phase 3 (polish + verify). For each of 30 items, mark pass/fail. Fix all failures before proceeding to motion/impeccable polish.
 
 ## The anti-patterns
 
@@ -132,14 +136,19 @@ Neon accents look like a crypto site. Use muted or brand colours.
 
 Default pastels read as generic. Choose a deliberate palette.
 
-## How to use this list
+## Pipeline integration rules
 
-Run it as a review pass before launch. For each item, mark pass or fail. Fix failures before shipping. Pair with ui/refero-design for the positive direction.
+**ui-core runs this as Phase 2a** after the first screen draft and before motion implementation. The output is a pass/fail list:
+
+- **All pass:** proceed to motion pattern selection (Phase 2b)
+- **Any fail:** fix failures, then re-run. Do not proceed until all 30 items pass.
+- **Parallel with refero-design:** anti-vibecode blocks AI patterns; refero-design provides positive direction. Both are needed.
 
 ## Related skills
 
-- ui/refero-design: reference-based design direction
+- ui/refero-design: reference-based design direction (paired: anti-vibecode blocks, refero-design provides positive direction)
 - ui/taste-skill: frontend taste and anti-slop
 - business/copywriting: avoid AI writing tells
 - engineering/site-launch-readiness: technical launch checks
 - ui/launch-polish: UI and mobile polish
+- ui/motion: micro-interactions (runs after anti-vibecode clean pass)

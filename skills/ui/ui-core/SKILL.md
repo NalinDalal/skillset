@@ -13,6 +13,111 @@ skill about visual design loads, this skill wins.
 
 > **Skill family:** `house-style` = law (philosophy). This skill = process orchestrator. [`impeccable`](../impeccable/SKILL.md) = commands/detectors. [`motion`](../motion/SKILL.md) = motion job (name/decide/build/review). [`pick-ui-library`](../pick-ui-library/SKILL.md) = curated library picks. [`refero-design`](../refero-design/SKILL.md) = research-first direction. [`ui-theme-picker`](../ui-theme-picker/SKILL.md) = visual direction and tokens. [`typography-picker`](../typography-picker/SKILL.md) = fonts. [`design-styles`](../design-styles/SKILL.md) = aesthetic catalog. [`anti-vibecode`](../anti-vibecode/SKILL.md) = do-not list. [`product-site`](../product-site/SKILL.md) = page inventory. [`product-messaging`](../product-messaging/SKILL.md) = copy. [`scroll-effects`](../scroll-effects/SKILL.md) = scroll patterns. [`launch-polish`](../launch-polish/SKILL.md), [`launch-conversion`](../../business/launch-conversion/SKILL.md), [`site-launch-readiness`](../../engineering/site-launch-readiness/SKILL.md) = launch passes. Load `house-style` + this skill for UI work; add `motion` for animation focus; invoke `pick-ui-library` when you need a library; run the launch passes before shipping.
 
+## The Connected Skill Pipeline
+
+Skills are not standalone — they form a layered pipeline. Run each phase in order; each skill contributes its layer before the next begins.
+
+### Phase 1: Direction & Tokens (ui-core pipeline: refero → design-styles → typography → theme)
+
+Load in this exact order:
+
+1. **`refero-design`** Phase 1a — Style research → visual direction + reference lock
+   - Output: primary style, preserved traits, token roles, media strategy
+   - *ui-core requires this before any visual decisions*
+
+2. **`design-styles`** Phase 1c — Lock one aesthetic from the catalog
+   - Output: style family, north star thesis, do/don't rules
+   - *Constrains typography and token generation to prevent drift*
+
+3. **`typography-picker`** Phase 1b — Type family, fluid scale, wiring
+   - Output: type scale CSS variables, font pairing with rationales, variable font wiring
+   - *Feeds into ui-theme-picker token generation*
+
+4. **`ui-theme-picker`** Phase 1d — Token output (the single source of truth)
+   - Output: Tailwind config, CSS custom properties, theme provider setup
+   - *Receives type scale from typography-picker, constraints from design-styles*
+   - **This is the pipeline's token output — all subsequent skills use these tokens**
+
+5. **`house-style`** = law (philosophy, restraint, no purple slop)
+   - Enforces: no purple slop, one accent, whitespace over borders/shadows,
+     real type hierarchy, bought-not-generated check
+
+**Token budget (constraint, enforced by house-style):**
+- 1 accent color, 1 gray family, 1 radius scale, 1 icon family, 1 stroke weight, 1 motion curve family
+- To add somewhere, remove elsewhere
+- Tokens light/dark variants from ui-theme-picker output
+
+**Phase 1 complete** — Proceed to Phase 2 when all five sub-phases pass.
+
+### Phase 2: Build the Screen (ui-core orchestrates implementation)
+
+**2a. anti-vibecode review** — Check against 30 anti-patterns:
+- Run after first draft, before motion pattern selection
+- Mark pass/fail for each of 30 items
+- Fix all failures before proceeding
+- Pair with refero-design for positive direction
+
+**2b. motion pattern selection** — Choose one pattern from the Motion Patterns Cookbook (motion/SKILL.md):
+- Select exactly one pattern per interaction event from Categories A-E
+- Verify the pattern communicates "what happened?" (state communication)
+- Confirm the pattern respects `transform`/`opacity` only (no `left`/`top`/`margin`)
+- Validate reduced motion: the same interaction provides instant state change when `prefers-reduce-motion: reduce`
+- **One motion per event**: only the element carrying the change animates; rest update instantly
+- Output: selected pattern name, CSS/snippets, accessibility notes
+- *ui-core records the selected pattern before proceeding to build*
+
+**2c. ui-core build** — Implement the screen:
+- Use tokens from ui-theme-picker (palette, type, spacing, radius, shadow)
+- Use typography from typography-picker (type scale, variable font wiring)
+- Use motion from motion skill (animations wired during build, using selected cookbook pattern)
+- Use refero-design references (preserve signature traits, token roles)
+- **Anti-slop discipline**: kill the tells (no purple gradients, no glowing buttons, no oversized rounded cards, no three equal cards, no same five icons)
+- **Content**: real words, real numbers, real names (no lorem ipsum unless task requires)
+- **States**: initial, loading, populated, error, disabled, hover, focus, active, selected, success
+- **Responsive**: design mobile intentionally, not just "scale down"
+- **Accessibility**: contrast built in, focus management, ARIA, keyboard paths
+
+### Phase 3: Polish + Verify (impeccable + verify gate)
+
+**3a. impeccable polish** — Final quality pass before shipping:
+- Run `impeccable polish` to detect and fix:
+  - No purple slop (no purple gradients, no glowing buttons, no oversized rounded cards)
+  - Looks bought, not generated (would Apple/Google ship this?)
+  - Eye-catching is calm plus one detail (one surprising moment per screen)
+  - Plain English, short and sweet (5th grader gets it)
+  - No em dashes anywhere
+  - Tailwind strictly (component-based, tokens first)
+- Use impeccable hooks (run after every UI file edit)
+- Surface findings in real-time, not just at end
+
+**3b. verify gate** — Mandatory before anything ships:
+- Seven viewports: 1440, 1280, 1024, 768, 640, 390, 375. No overflow. Hierarchy changes per class.
+- Light and dark mode: both themes hit WCAG AA. No literal white/black classes. Theme persists and matches system on first load.
+- Accessibility and keyboard: contrast AA at both themes, focus order matches visual order, every custom widget matches its ARIA pattern. No traps, no mouse-only controls, Escape exits.
+- Reduced motion: implemented, not just mentioned. State change is instant when prefers-reduce-motion.
+- Loading, empty, error and offline states: every surface has them.
+- Responsive hierarchy restructuring: not just "shrinks" — layout changes per breakpoint class.
+- Micro-interaction verification: button press feedback, hover highlights, focus rings, loading skeletons, success/error states all verified.
+- **Animation behavior at breakpoints**: motion property and duration consistent across 7 viewports; no `left`/`top`/`margin`/`padding` animation at narrower widths; no layout thrash triggered by animated property changes
+- **Reduced motion test**: running theme switch and interaction with `prefers-reduce-motion: reduce` enabled — state changes are instant, no animation plays; `@media (prefers-reduced-motion: reduce) { ... }` present and functional
+- Ten-minute user journey: runs clean at every step (visual check, keyboard nav, dark mode switch, reduced motion test).
+- Distinctiveness and product-specific design checks: does this feel like a specific product or generic AI output? Could this screenshot be mistaken for a generic template? Primary action obvious in 3 seconds?
+- Lint and build pass.
+- Evidence, not assertions: capture, dom, code. Never silently skip.
+
+**3c. launch passes** — Run all three before ship:
+- `launch-polish`: horizontal scroll, favicon, mobile menu, page titles, meta descriptions, footer links, custom 404, copyright year, compress images, success/error messages, remove placeholder text
+- `launch-conversion`: CTA above the fold, internal links, thank you page, 5 FAQs, response time promise, sticky mobile CTA, social share image, maps/directions, real reviews, alt text, local schema, GA, Search Console
+- `site-launch-readiness`: SSR, robots.txt, sitemap, title tags, meta descriptions, H1, canonical, OG images, 404, 301 redirects, alt text, WebP, lazy loading, org schema, breadcrumbs, internal links, GA, Search Console, privacy policy, contact form
+
+## Working with you
+
+- One round of questions at a time. Build in the smallest real step.
+- You own the taste. I propose, you decide. But I make most design decisions myself. I ask only when it matters.
+- Never ship a screen that fails the gate. Say exactly what fails and why, with the fix.
+
+The user should not have to provide a second round of instructions saying "make it look more polished," "add empty states," "make mobile better," "fix the spacing," "add hover states," or "make it feel less generic." Anticipate these requirements and handle them during the initial implementation.
+
 ## Product-Ready UI Standard
 
 This is the default quality bar for every frontend/UI task. It sits

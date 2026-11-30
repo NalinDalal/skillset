@@ -1,6 +1,6 @@
 ---
 name: typography-picker
-description: Use whenever a project needs a type direction - font pairing, type scale, or text motion - separate from or alongside overall theme/color work. Trigger on "what font should I use", "pick a typeface", "how should headings look", "font pairing", "make the typography feel more premium/editorial/bold", "add a text animation/effect", "the type looks generic/default", or any new build before a font choice is locked in. Also use when a reference site's typography ("their headlines look amazing") should be analyzed and adapted, not cloned. Asks a few sharp questions, then hands back a concrete pairing with real family names, a fluid type scale, next/font wiring, and - if wanted - one hand-buildable text-motion effect. Companion to ui-theme-picker: that skill owns color/theme/component language, this one owns everything about type.
+description: Use whenever a project needs a type direction - font pairing, type scale, or text motion - separate from or alongside overall theme/color work. Trigger on "what font should I use", "pick a typeface", "how should headings look", "font pairing", "make the typography feel more premium/editorial/bold", "add a text animation/effect", "the type looks generic/default", or any new build before a font choice is locked in. Also use when a reference site's typography ("their headlines look amazing") should be analyzed and adapted, not cloned. Asks a few sharp questions, then hands back a concrete pairing with real family names, a fluid type scale, next/font wiring, and - if wanted - one hand-buildable text-motion effect. Companion to ui-theme-picker: that skill owns color/theme/component language, this one owns everything about type. Connects into ui-core pipeline as Phase 1b after refero-design.
 ---
 
 # Typography Picker
@@ -9,7 +9,17 @@ Picks a type direction the way `ui-theme-picker` picks a visual direction: a few
 questions, then 1-2 concrete, opinionated pairings with real family names and
 copy-pasteable code - never "use a nice sans-serif."
 
-**Default taste target: confident and editorial, never default-AI.** The single
+## How this connects in the pipeline
+
+**Phase 1b of ui-core:** Runs after `refero-design` Phase 1a (styles research) and before `design-styles` Phase 1c (style lock).
+
+**Order in pipeline:**
+1. `refero-design` — style research → visual direction
+2. `typography-picker` — type family, scale, wiring (output feeds ui-theme-picker)
+3. `design-styles` — aesthetic style lock (constrains typography choices)
+4. `ui-theme-picker` — tokens (receives type scale from typography-picker)
+
+## Default taste target: confident and editorial, never default-AI. The single
 fastest tell that a page was AI-generated is Inter (or system-ui) at one weight, one
 size jump between h1 and body, and default line-height. Escaping that is 80% of this
 skill's job - the rest is knowing which few effects are worth the code.
@@ -50,7 +60,8 @@ Most type arguments go nowhere because both sides mean different things by "kern
 - **Kerning** is spacing adjusted between two specific neighbouring letters, so the pair looks balanced. CSS: `font-kerning`, usually on by default. Track the letters, not the word.
 - **Leading** is baseline-to-baseline vertical spacing between lines. CSS: `line-height`. Too little cramps, too much disconnects; 1.5-1.75x the font size suits body text.
 
-**Practical consequences, which is the reason to know any of this:**
+## Practical consequences, which is the reason to know any of this:
+
 - Tight `line-height` clips descenders on g, j, p, q, y. See `animaxxing/references/text-stability.md` for the mask fix. Set `line-height` on the text block, not the headline alone.
 - All-caps text needs positive tracking. Caps sit at cap height with no ascender or descender to fill space, so default tracking reads cramped.
 - A face with a small x-height looks smaller than a large-x-height face at the same `font-size`. This is the single most common reason a "correct" pairing looks mismatched. Check them side by side, as rule 4 in step 4 says.
@@ -273,8 +284,10 @@ text automatically), `slnt`/`ital` (slant), and novelty axes like Fraunces'
 .price       { font-variant-numeric: oldstyle-nums; }        /* editorial body copy */
 .headline    { font-feature-settings: "liga" 1, "ss01" 1; }  /* ligatures, stylistic sets */
 ```
+
 Check the specific family's specimen page for which stylistic sets it ships - these
 are family-specific and not guessable from the CSS property alone.
+```
 
 ## 7. Text-motion effects - pick 0-2, never more
 
