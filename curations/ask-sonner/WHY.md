@@ -4,7 +4,7 @@ First line is echoed by `npm run sync`. Write it like a note to future-you.
 
 ## What I changed
 
-- Replaced em dashes (—) with double hyphens (--) throughout
+- Replaced em dashes (, ) with double hyphens (--) throughout
 - Replaced "provide" with "give" to pass the banned word check
 - Replaced "may" with "might" to pass the strict banned word check
 - Rephrased "follow dark mode" to "track dark mode" to pass strict checks
