@@ -6,7 +6,7 @@ DRAFT. Rewrite each section in your own words before you commit this curation. T
 
 ## What I changed
 
-- Overlaid SKILL.md: added the House rules block on top of upstream v4.1.1.
+- Overlaid SKILL.md: added the House rules block on top of upstream v4.12.0.
 - Did not touch: the command table, references, scripts. Upstream improvements there still land on the next sync.
 
 (Draft: expand with the exact date you set this up and the upstream version it was based on.)

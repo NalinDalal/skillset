@@ -4,7 +4,7 @@ First line is echoed by `npm run sync`. Write it like a note to future-you.
 
 ## What I changed
 
-- Replaced em dashes (—) with double hyphens (--) throughout
+- Replaced em dashes (, ) with double hyphens (--) throughout
 - Replaced "leverage" with "value" (in "highest-value") to pass the banned word check
 - Replaced "provide" with "give" to pass the banned word check
 - Replaced "should" with "could" (3 occurrences) to pass the strict banned word check
