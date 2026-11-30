@@ -1,6 +1,6 @@
 ---
 name: impeccable
-description: Use when the user wants to design, redesign, shape, critique, audit, polish, clarify, distill, harden, optimize, adapt, animate, colorize, extract, or otherwise improve a frontend interface. Covers websites, landing pages, dashboards, product UI, app shells, components, forms, settings, onboarding, and empty states. Handles UX review, visual hierarchy, information architecture, cognitive load, accessibility, performance, responsive behavior, theming, anti-patterns, typography, fonts, spacing, layout, alignment, color, motion, micro-interactions, UX copy, error states, edge cases, i18n, and reusable design systems or tokens. Also use for bland designs that need to become bolder or more delightful, loud designs that should become quieter, live browser iteration on UI elements, or ambitious visual effects that should feel technically extraordinary. Not for backend-only or non-UI tasks.
+description: Use when the user wants to design, redesign, shape, critique, audit, polish, clarify, distill, harden, optimize, adapt, animate, colorize, extract, or otherwise improve a frontend interface. Covers websites, landing pages, dashboards, product UI, app shells, components, forms, settings, onboarding, and empty states. Handles UX review, visual hierarchy, information architecture, cognitive load, accessibility, performance, responsive behavior, theming, anti-patterns, typography, fonts, spacing, layout, alignment, color, motion, micro-interactions, UX copy, error states, edge cases, i18n, and reusable design systems or tokens. Also use for bland designs that need to become bolder or more delightful, loud designs that should become quieter, live browser iteration on UI elements, or ambitious visual effects that should feel technically extraordinary. Not for backend-only or non-UI tasks. **Connects into ui-core pipeline: Phase 3a (polish) and Phase 3b (verify gate).**
 version: 4.1.1
 argument-hint: "[shape · audit|critique · animate|bolder|colorize|delight|layout|overdrive|quieter|typeset · adapt|clarify|distill · harden|onboard|optimize|polish · init|document|extract|live] [target]"
 license: Apache 2.0
@@ -46,10 +46,47 @@ Core principles:
 - Dream big and bold. Distinct, beautiful, outstanding and highly inspiring work.
 - Verify in bounded passes, not a loop, and the ceiling covers the whole cycle: screenshots, defect scans, micro-edits, and rebuilds alike. Build fully, inspect once with a batched round (desktop and mobile together on the web; the shipped device classes on a native platform), fix everything it shows in one batch, confirm with at most one more round, and stop polishing. Open-ended self-QA burns the user's money doing worse what the finish handoffs do better.
 
+## Pipeline connection: ui-core Phase 3
+
+**Phase 3a — impeccable polish:** Runs after ui-core Phase 2 (build) and before verify gate. Executes `impeccable polish` to detect and fix:
+
+- No purple slop (no purple gradients, no glowing buttons, no oversized rounded cards)
+- Looks bought, not generated (would Apple/Google ship this?)
+- Eye-catching is calm plus one detail (one surprising moment per screen)
+- Plain English, short and sweet (5th grader gets it)
+- No em dashes anywhere
+- Tailwind strictly (component-based, tokens first)
+- **No unnecessary animation** — animates elements that don't change state; static elements with no interactive feedback
+- **No excessive bounce/overshoot** — spring simulations with >2 overshoots; repeated bounce cycles; easing that violates "one motion per event"
+- **No layout-triggering animation** — animates `left`/`top`/`margin`/`padding`/`height` ( triggers reflow); animates property changes that affect surrounding elements' layout
+- **Missing reduced-motion handling** — animation present but no instant-state-change fallback when `prefers-reduce-motion: reduce`; `@media (prefers-reduced-motion: reduce) { ... }` rule not present
+
+**Hook:** Runs after every UI file edit, surfaces findings in real-time. Do not modify `.impeccable/config.json` or `.impeccable/config.local.json` by hand — always go through `impeccable hooks` command. See reference/hooks.md.
+
+**Phase 3b — verify gate:** Mandatory before anything ships. Checks:
+
+- Seven viewports: 1440, 1280, 1024, 768, 640, 390, 375. No overflow. Hierarchy changes per class.
+- Light and dark mode: both themes hit WCAG AA. No literal white/black classes. Theme persists and matches system on first load.
+- Accessibility and keyboard: contrast AA at both themes, focus order matches visual order, every custom widget matches its ARIA pattern. No traps, no mouse-only controls, Escape exits.
+- Reduced motion: implemented, not just mentioned. State change is instant when prefers-reduce-motion.
+- Loading, empty, error and offline states: every surface has them.
+- Responsive hierarchy restructuring: not just "shrinks" — layout changes per breakpoint class.
+- Micro-interaction verification: button press feedback, hover highlights, focus rings, loading skeletons, success/error states all verified.
+- **Animation behavior at breakpoints**: motion property and duration consistent across 7 viewports; no layout thrash at narrower widths
+- **Reduced motion test**: running theme switch and interaction with `prefers-reduce-motion: reduce` enabled — state changes are instant, no animation plays
+- Ten-minute user journey: runs clean at every step (visual check, keyboard nav, dark mode switch, reduced motion test).
+- Distinctiveness and product-specific design checks: does this feel like a specific product or generic AI output? Could this screenshot be mistaken for a generic template? Primary action obvious in 3 seconds?
+- Lint and build pass.
+- Evidence, not assertions: capture, dom, code. Never silently skip.
+
+After verify gate passes, run launch-polish + launch-conversion + site-launch-readiness.
+
 ## Setup
 
 1. Run `node <skill-base-dir>/scripts/context.mjs` once per session, where `<skill-base-dir>` is the loaded base directory the runtime reports for this skill; keep cwd at the user's project. That base directory resolves every `node .opencode/skills/impeccable/scripts/...` command in this skill and its references, and `.opencode/skills/impeccable/scripts` is the fallback only when the runtime reports no base directory. Pass a named source file or route as `--target <path>`. It loads PRODUCT.md, DESIGN.md, the matching surface brief, and native-platform guidance when applicable; follow its directives and do not rerun it.
+
 2. Before acting, load the one playbook that owns the request: the Commands table's reference for an explicit or clearly implied sub-command, or [reference/new-work.md](reference/new-work.md) for a new surface or replacement visual world. Then inspect the target and at least one representative source of incumbent visual truth (tokens, theme, CSS, component, or asset) before editing.
+
 3. After analysis and direction are resolved, load [reference/craft-floor.md](reference/craft-floor.md) immediately before editing UI. It carries the quality floor, the absolute bans, and the reflexes no detector catches. Do not load it for planning-only work.
 
 ## How to design
@@ -108,7 +145,15 @@ After init writes PRODUCT.md, resume without rerunning `context.mjs`; init loads
 
 **Pin / Unpin:** `node .opencode/skills/impeccable/scripts/pin.mjs <pin|unpin> <command>` creates or removes a standalone `/<command>` shortcut. Report the script's result concisely; relay stderr verbatim on error.
 
-**Hooks:** `/impeccable hooks <on|off|status|ignore-rule|ignore-file|ignore-value|reset>` manages the design detector hook for this project (auto-runs the detector after UI file edits and surfaces findings). Load [reference/hooks.md](reference/hooks.md) when the user invokes it with any argument.
+**Hooks:** `/impeccable hooks <on|off|status|ignore-rule|ignore-file|ignore-value|reset>` manages the design detector hook for this project (auto-runs the detector after UI file edits and surfaces findings). Load [reference/hooks.md](reference/hooks.md) when the user invokes it with any argument. **This hook runs after every UI file edit in the ui-core workflow, surfacing design issues in real-time before the user continues.**
+
+- `on` — Set `enabled: true` in `.impeccable/config.json`, record local hook consent as accepted, and install/repair provider hook manifests when the skill is installed.
+- `off` — Set `enabled: false` in `.impeccable/config.json`.
+- `status` — Check the current event entries and matchers in each manifest, including the Stop pass where supported.
+- `ignore-value <id> <value> [--shared] [--reason "..."]` — Append a rule/value suppression to shared `.impeccable/config.json`.
+- `ignore-value <id> <value> --local [--reason "..."]` — Append a private rule/value suppression to `.impeccable/config.local.json`.
+- `ignore-rule <id> [--all-values] [--reason "..."]` — Append a rule suppression to shared `.impeccable/config.json`.
+- `ignore-rule <id> --local [--reason "..."]` — Append a private rule suppression to `.impeccable/config.local.json`.
 
 **Doctor:** `/impeccable doctor` reports and repairs drift between this project's Impeccable artifacts (PRODUCT.md, DESIGN.md and its sidecar, config, surface briefs, the hook) and what this version reads. Load [reference/doctor.md](reference/doctor.md) when the user invokes it, or when they ask what is out of date, stale, or needs refreshing. A `CONTEXT_STALE` directive in Setup's output is the cheap subset of the same report; act on it there per its own instructions rather than running doctor unasked.
 
