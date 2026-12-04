@@ -3,7 +3,7 @@
     {
       "name": "impeccable",
       "repo": "pbakaus/impeccable",
-      "commit": "89dd7ea1627fa5a68fc528212293fa9e46ee8972",
+      "commit": "150bd1753f44f6b4805e4437815e74edfe52836b",
       "source": ".opencode/skills",
       "skills": [
         {
@@ -52,7 +52,7 @@
     {
       "name": "pstack",
       "repo": "cursor/plugins",
-      "commit": "837719080ab799afe01f1ed142f0feb64a6302bf",
+      "commit": "eae858f3b0c8f6feb1cc2b37095d13133261fc58",
       "source": "pstack/skills",
       "skills": [
         {
