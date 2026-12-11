@@ -3,13 +3,13 @@
     {
       "name": "impeccable",
       "repo": "pbakaus/impeccable",
-      "commit": "150bd1753f44f6b4805e4437815e74edfe52836b",
+      "commit": "bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382",
       "source": ".opencode/skills",
       "skills": [
         {
           "name": "impeccable",
           "dest": "ui/impeccable",
-          "sha256": "940c21cbeb739ee6ea09158bb49a45c8d11c0cc6c476efa34beb61993135ff7e"
+          "sha256": "ad06dfcfe1344c5dba1792814aa04e6b94330b6b614a252d423aa72a0da4d9b0"
         }
       ]
     },
@@ -29,7 +29,7 @@
     {
       "name": "emil-skills",
       "repo": "emilkowalski/skills",
-      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
       "source": "skills",
       "skills": [
         {
@@ -52,7 +52,7 @@
     {
       "name": "pstack",
       "repo": "cursor/plugins",
-      "commit": "eae858f3b0c8f6feb1cc2b37095d13133261fc58",
+      "commit": "69cc6836c79e0fe9ec02748f638d76b2caf0f554",
       "source": "pstack/skills",
       "skills": [
         {
