@@ -9,7 +9,7 @@
         {
           "name": "impeccable",
           "dest": "ui/impeccable",
-          "sha256": "940c21cbeb739ee6ea09158bb49a45c8d11c0cc6c476efa34beb61993135ff7e"
+          "sha256": "f5b77c71f659984c4e6d102fa571131a22d99e05d92278ca0d3bbec146a30800"
         }
       ]
     },
@@ -29,7 +29,7 @@
     {
       "name": "emil-skills",
       "repo": "emilkowalski/skills",
-      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "commit": "ea0f5d899893ac08b4ca2e6d7742366844f86882",
       "source": "skills",
       "skills": [
         {
@@ -59,19 +59,142 @@
           "name": "unslop",
           "dest": "quality/unslop",
           "sha256": "fb992526fc6c2c34af20a88bd5645ad6f2fbd9246841afc74053aaf24dc84459"
+        },
+        {
+          "name": "architect",
+          "dest": "architecture/architect",
+          "sha256": "28cdba38b4cb7ac4c90d91767e76499fef9ccbc0900f5787f6c8bf5d3e631943"
+        },
+        {
+          "name": "blast-radius",
+          "dest": "quality/blast-radius",
+          "sha256": "2e0aad8f34cc3567dd684ba0d6aed918321cd2527887d95240b663444c49c2c7"
+        },
+        {
+          "name": "correct",
+          "dest": "quality/correct",
+          "sha256": "de993b587055a83a470ef481c6c7b9b03b8c23e2d76d503d00dc790edfe867c1"
+        },
+        {
+          "name": "how",
+          "dest": "workflow/how",
+          "sha256": "9b268fd2370307ad39ef4b9fb15bebb0a8300de75438319d7a572abe80ec880d"
+        },
+        {
+          "name": "interrogate",
+          "dest": "quality/interrogate",
+          "sha256": "a881cb09a88a211401081aa1bfb333400710df47e6e0dfce437793f7a8c6f600"
+        },
+        {
+          "name": "no-comments",
+          "dest": "quality/no-comments",
+          "sha256": "013b5a560f5d358747b3462fc606cee84f180b744ae953543ada2c2d6a78b945"
+        },
+        {
+          "name": "reflect",
+          "dest": "workflow/reflect",
+          "sha256": "9e81d6070d5dcefd04814768dcc7d8ad81991287f40ee3a259e573cac97c6c24"
+        },
+        {
+          "name": "technical-writing",
+          "dest": "quality/technical-writing",
+          "sha256": "aec1c14e4d774dafe650aaeaae6dcc4c1c1bdafea48802ad60f26fa1d2b2771b"
+        },
+        {
+          "name": "why",
+          "dest": "workflow/why",
+          "sha256": "c15556aaaf02849636e43b0b995cea0da8181adb8248dcc712069a13e57dcf9c"
+        },
+        {
+          "name": "principle-fix-root-causes",
+          "dest": "engineering/principle-fix-root-causes",
+          "sha256": "12bfb62ad228378fb0ff884eac267c154b0413deb87ecf3abb230ce1ee1e08cb"
+        },
+        {
+          "name": "principle-prove-it-works",
+          "dest": "engineering/principle-prove-it-works",
+          "sha256": "363d9af2b178bd17d2d7716aa558b7d2dd11e45ebd8dd6df85206cba16480611"
+        },
+        {
+          "name": "principle-sequence-verifiable-units",
+          "dest": "engineering/principle-sequence-verifiable-units",
+          "sha256": "65b88649dc4d60068ee6a7012e6d494a8930a8e1442625bfebd8570e95c5e43a"
+        },
+        {
+          "name": "principle-subtract-before-you-add",
+          "dest": "engineering/principle-subtract-before-you-add",
+          "sha256": "1c3cfd8d3fda146ca205dc3683fb0920b89d130f0aa77afa7209506718095e0b"
         }
       ]
     },
     {
       "name": "brag",
       "repo": "latent-spaces/brag",
-      "commit": "06379432a9243c951dfcc051153be18d2d261044",
+      "commit": "9768adf0ed262f6459ef9e824b56534385733a5f",
       "source": "skills",
       "skills": [
         {
           "name": "brag",
           "dest": "business/brag",
-          "sha256": "71f4f886c165cc86b207cd99528e3cfc45a36bbb29eed7c6b16d3d6529cddb67"
+          "sha256": "3ff74e2025a97429733bdb694342cdb1b2a413d2389b86194b8010c41b42e095"
+        }
+      ]
+    },
+    {
+      "name": "tstack",
+      "repo": "t3dotgg/tstack",
+      "commit": "b4260d887cf22bd26617cdf86847138577d46414",
+      "source": "skills",
+      "skills": [
+        {
+          "name": "babysit-pr",
+          "dest": "workflow/babysit-pr",
+          "sha256": "ee6ebb95ae2d865fab9bd00c40582c8ca2372e6d5827c8f9fb4b3d725e247da1"
+        },
+        {
+          "name": "catch-up",
+          "dest": "workflow/catch-up",
+          "sha256": "e721eadce5a888450c25ce00d91c0c240d33ae9d35ebe940ed00bae2d50a5d5f"
+        },
+        {
+          "name": "council",
+          "dest": "workflow/council",
+          "sha256": "0b5056b18d1ea19fe53ddcde533d2135aee0ce0221525970f4f82cfc49604a6a"
+        },
+        {
+          "name": "file-pr",
+          "dest": "workflow/file-pr",
+          "sha256": "275fe78d574ed1d57335d3a83a300a8169d4ce2d3c888615d175094274f5a5a7"
+        },
+        {
+          "name": "full-send",
+          "dest": "workflow/full-send",
+          "sha256": "eab2efe2ab6fa5a1fb743cc98d232ec22da3ac885cf4c2a7096195ea205fb234"
+        },
+        {
+          "name": "full-stop",
+          "dest": "workflow/full-stop",
+          "sha256": "d0abd7d4d4f8ada4a6732ac819b5f662838c1289f32c1c15471080bec6fd391c"
+        },
+        {
+          "name": "leaving-pr-comments",
+          "dest": "workflow/leaving-pr-comments",
+          "sha256": "ca0eafab4e04a3b6d3722bdfd138a2a4ec53a4dff8136cf5a5041f962ef5a896"
+        },
+        {
+          "name": "modernize",
+          "dest": "workflow/modernize",
+          "sha256": "be64cf8096cc5b6ba926232a00a786bef7b9bd806d0c27b87d091332edd44808"
+        },
+        {
+          "name": "sol-loop",
+          "dest": "workflow/sol-loop",
+          "sha256": "9709dd3a18a75a5092b400dfdb2f286b385cf1e7dac67407a8efa26e50cef02c"
+        },
+        {
+          "name": "takeover",
+          "dest": "workflow/takeover",
+          "sha256": "578e4b6ea6154955560939be50fb6301d66cf0b0e50507bc19691fda10f9cf22"
         }
       ]
     }
