@@ -3,7 +3,7 @@
     {
       "name": "impeccable",
       "repo": "pbakaus/impeccable",
-      "commit": "150bd1753f44f6b4805e4437815e74edfe52836b",
+      "commit": "c4e8ace6101d33025a047676096752e8d470cc74",
       "source": ".opencode/skills",
       "skills": [
         {
@@ -29,7 +29,7 @@
     {
       "name": "emil-skills",
       "repo": "emilkowalski/skills",
-      "commit": "ea0f5d899893ac08b4ca2e6d7742366844f86882",
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "source": "skills",
       "skills": [
         {
@@ -195,6 +195,105 @@
           "name": "takeover",
           "dest": "workflow/takeover",
           "sha256": "578e4b6ea6154955560939be50fb6301d66cf0b0e50507bc19691fda10f9cf22"
+        }
+      ]
+    },
+    {
+      "name": "mattpocock-engineering",
+      "repo": "mattpocock/skills",
+      "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "source": "skills/engineering",
+      "skills": [
+        {
+          "name": "codebase-design",
+          "dest": "architecture/codebase-design",
+          "sha256": "13ddcabd31e518eaaadfe631a1cd9f6d31c548e15812ac64632d7dc8d54f96a0"
+        },
+        {
+          "name": "diagnosing-bugs",
+          "dest": "quality/diagnosing-bugs",
+          "sha256": "84a0764dddd7bc294543465210287b9c8afc84561e9476e29af5aa8bfe32c984"
+        },
+        {
+          "name": "domain-modeling",
+          "dest": "engineering/domain-modeling",
+          "sha256": "14a6d2e04c43a2ec5a92fa177a263ea5d016f269b0efa428cb95b60424043c9a"
+        },
+        {
+          "name": "improve-codebase-architecture",
+          "dest": "architecture/improve-codebase-architecture",
+          "sha256": "313f4446a01ea683b85defad298883fc45b3e3d026d14dbc0310aaadbe0621a2"
+        },
+        {
+          "name": "research",
+          "dest": "workflow/research",
+          "sha256": "a6249157ec7f47797901f3085c65b08e38afae351e85b2ff3686f8af8de959a5"
+        },
+        {
+          "name": "retro",
+          "dest": "workflow/retro",
+          "sha256": "372b111055594bd43e554cee75ea9f30d9c07b711da31da377e86559c83496a2"
+        },
+        {
+          "name": "to-spec",
+          "dest": "workflow/to-spec",
+          "sha256": "93722d95e5260855d8a26d1b6565343180d982df8283e7229ffaceae479308c8"
+        }
+      ]
+    },
+    {
+      "name": "mattpocock-productivity",
+      "repo": "mattpocock/skills",
+      "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "source": "skills/productivity",
+      "skills": [
+        {
+          "name": "grill-me",
+          "dest": "workflow/grill-me",
+          "sha256": "d983fc6945c3ac0b1dfdd957c53c1b5f2063f88b49944d595a5729ab3fc1794c"
+        },
+        {
+          "name": "grilling",
+          "dest": "workflow/grilling",
+          "sha256": "169187908a9a5ccee5e363f9c54431b02b04f0ab77b8c41191a7142ac5fbb812"
+        },
+        {
+          "name": "handoff",
+          "dest": "workflow/handoff",
+          "sha256": "8df37217dfb519d59085df49e3eb64a1c12a6537404a0c0c72437317d6a70530"
+        },
+        {
+          "name": "writing-for-agents",
+          "dest": "quality/writing-for-agents",
+          "sha256": "8533adac15616f526cc34926643c5d6cd5198d4c8bab57ebdd9c69f3bfe5003c"
+        }
+      ]
+    },
+    {
+      "name": "vercel-agent-skills",
+      "repo": "vercel-labs/agent-skills",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "source": "skills",
+      "skills": [
+        {
+          "name": "composition-patterns",
+          "dest": "ui/composition-patterns",
+          "sha256": "9e1714f820477b90268e0f0a817ba3d152d3de4faaef95294a681b1e7029cecc"
+        },
+        {
+          "name": "react-best-practices",
+          "dest": "ui/react-best-practices",
+          "sha256": "19d53c7cc4adcd12f22be116cdc7826413ab3fc733eb2bf3b3c33e2e00a3fa41"
+        },
+        {
+          "name": "react-native-skills",
+          "dest": "ui/react-native-skills",
+          "sha256": "49bfb25888be04c8626e74cccb771dc21648db42e536bb32fdb5bcbcde4cdcac"
+        },
+        {
+          "name": "web-design-guidelines",
+          "dest": "ui/web-design-guidelines",
+          "sha256": "e6d5d193937379d601baafb394340515ccfa90138a8102536870b282f572c519"
         }
       ]
     }
