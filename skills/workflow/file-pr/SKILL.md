@@ -1,59 +1,28 @@
 ---
 name: file-pr
-description: File a concise pull request. Use when the user asks to file, open, or create a PR.
+description: File a concise, reviewable pull request. Use when the user says "file a PR", "open a PR", "create a PR", "push for review", or wants a ready-to-review PR description.
 ---
 
 # File PR
 
-Before filing, check whether a PR for this branch already exists. Review the
-diff locally against the base branch (usually `origin/main`) to make sure its
-contents match the goal.
+File a PR that leads with the problem and the fix. Keep it short.
 
-PR titles usually become commit messages, so follow the repository's title
-conventions. Look at recently merged PRs and Git history for examples. Prefer a
-concise, human-readable title that explains why the change matters:
+## Process
 
-BAD
+1. **Check state.** On default branch, create a branch. If changes are unrelated, split them. Do not stage or revert changes you did not make.
+2. **Verify.** Run the checks that fit the change. Use `.github/workflows` as the source of truth for CI. If you did not run a check, say so.
+3. **Review the diff.** Read the full diff and commit list. Drop debug code, temp files, and accidental lockfile churn.
+4. **Push.** Commit with a clear message and push the branch.
+5. **Open or update PR.** Use `gh pr create` (or `gh pr edit` if one exists). 
+6. **Report.** Return the PR URL.
 
-> ❌ perf(server): negotiate permessage-deflate on the websocket
+## PR body
 
-GOOD
+- Keep it tight (aim under ~150 words).
+- Start with the problem/bug.
+- Explain the fix in plain product terms.
+- Include a short `Verification` note (tests run, or `not run` with reason).
+- If UI changed, attach screenshots.
+- Do not dump a file inventory unless it is needed for review.
 
-> ✅ perf(server): cut websocket frame size by 70%+ with gzipping
-
-Open the description with a simple explanation of the problem based on the
-user's original prompt, then briefly explain the solution. Do not lead with an
-implementation inventory:
-
-BAD
-
-> ❌ Removed implicit workspace carry-over from every "new thread" entry point (cmd+n / cmd+shift+o, sidebar v1/v2 buttons, command palette). New threads inherit only the project from context; branch, worktree, and env mode always come from the configured defaults. Deleted buildContextualThreadOptions, startNewThreadInProjectFromContext, and the v1 sidebar's seed-context machinery.
-
-GOOD
-
-> ✅ My "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now your preferences always apply.
-
-Include a brief Verification section stating how you proved the change (repro
-command output, temporary test run before cleanup, scenario run, or
-before/after captures). When no permanent test cleared the repo's bar, write
-`Tests kept: none` and show the proof instead.
-
-End the description with the model name and harness that made the changes, for
-example `Created with <model> in <harness>.` Include subagent models that wrote
-part of the change. Use the human-readable model name reported by the harness,
-runtime info, or model catalog rather than a raw slug. Treat models reported by
-the harness as public by default; do not omit or replace a known model name
-because it is newer than your training cutoff or unfamiliar. Use the harness
-name alone only when the harness does not expose a model identity, and never
-substitute another model's name.
-
-Before submission, check the title, description, quotes, and attachments for
-secrets and private details.
-
-Open a real PR rather than a draft so review bots run. If `gh pr create` fails
-because the GraphQL rate limit is used up, open it through REST with
-`gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`. If the user also asked
-to babysit it, continue with the `babysit-pr` skill.
-
-Do not post a follow-up PR comment unless it serves the user's request. When a
-comment is needed, use the `leaving-pr-comments` skill.
+Use the `leaving-pr-comments` skill when posting PR comments.

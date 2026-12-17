@@ -52,7 +52,7 @@
     {
       "name": "pstack",
       "repo": "cursor/plugins",
-      "commit": "eae858f3b0c8f6feb1cc2b37095d13133261fc58",
+      "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052",
       "source": "pstack/skills",
       "skills": [
         {
@@ -294,6 +294,34 @@
           "name": "web-design-guidelines",
           "dest": "ui/web-design-guidelines",
           "sha256": "e6d5d193937379d601baafb394340515ccfa90138a8102536870b282f572c519"
+        }
+      ]
+    },
+    {
+      "name": "superpowers",
+      "repo": "obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "source": "skills",
+      "skills": [
+        {
+          "name": "brainstorming",
+          "dest": "workflow/brainstorming",
+          "sha256": "f2f10c769f359e22e3f61e8541c32799572f4d581d1070ade033998b86807b21"
+        },
+        {
+          "name": "systematic-debugging",
+          "dest": "quality/systematic-debugging",
+          "sha256": "a719b3fdecc6d919f3676d1e208f5032a5040a51c359e90162b37158ee7d4c3c"
+        },
+        {
+          "name": "verification-before-completion",
+          "dest": "quality/verification-before-completion",
+          "sha256": "89a426c6e82dd7e5f8c2cda146d422dede1e3c70c6436eaf9acc7dc103d0a2ea"
+        },
+        {
+          "name": "writing-plans",
+          "dest": "workflow/writing-plans",
+          "sha256": "93ba5cd705557ef69bbceaff188d5567992d6ed47984c107278f501db8016018"
         }
       ]
     }
