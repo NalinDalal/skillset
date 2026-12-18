@@ -3,7 +3,7 @@
     {
       "name": "impeccable",
       "repo": "pbakaus/impeccable",
-      "commit": "c4e8ace6101d33025a047676096752e8d470cc74",
+      "commit": "e27f603ee6259fd7a7bc1429b9006a1bb3f16bca",
       "source": ".opencode/skills",
       "skills": [
         {
@@ -16,7 +16,7 @@
     {
       "name": "taste-skill",
       "repo": "Leonxlnx/taste-skill",
-      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
       "source": "skills",
       "skills": [
         {
@@ -52,7 +52,7 @@
     {
       "name": "pstack",
       "repo": "cursor/plugins",
-      "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052",
+      "commit": "6ddd43568b1b1629fa4a51a7e834324e8fae88eb",
       "source": "pstack/skills",
       "skills": [
         {
@@ -68,12 +68,12 @@
         {
           "name": "blast-radius",
           "dest": "quality/blast-radius",
-          "sha256": "2e0aad8f34cc3567dd684ba0d6aed918321cd2527887d95240b663444c49c2c7"
+          "sha256": "88b0130e74baf77a6703325b55e15cbdc4914279af38289c36cebaa746428afc"
         },
         {
           "name": "correct",
           "dest": "quality/correct",
-          "sha256": "de993b587055a83a470ef481c6c7b9b03b8c23e2d76d503d00dc790edfe867c1"
+          "sha256": "66c1892db0ed6842d0257e7baf5d734296d1fc5f273630b4ce09233542c072a7"
         },
         {
           "name": "how",
