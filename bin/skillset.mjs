@@ -61,13 +61,23 @@ function flagValues(name) {
   return vals;
 }
 
+function hasDescendantSkill(dir) {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    if (!e.isDirectory()) continue;
+    const full = join(dir, e.name);
+    if (existsSync(join(full, "SKILL.md"))) return true;
+    if (hasDescendantSkill(full)) return true;
+  }
+  return false;
+}
+
 function walkSkills(dir, prefix) {
   const results = [];
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     if (!e.isDirectory()) continue;
     const rel = prefix ? `${prefix}/${e.name}` : e.name;
     const full = join(dir, e.name);
-    if (existsSync(join(full, "SKILL.md"))) {
+    if (existsSync(join(full, "SKILL.md")) && !hasDescendantSkill(full)) {
       results.push(rel);
     }
     results.push(...walkSkills(full, rel));

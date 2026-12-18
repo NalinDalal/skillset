@@ -1,6 +1,6 @@
 # skillset
 
-**100 agent skills** across 10 categories (UI, backend, devops, architecture, engineering, quality, business, nerdev, ai-agent, workflow)
+**171 agent skills** across 11 categories (UI, workflow, business, GTM, engineering, quality, architecture, backend, devops, nerdev, ai-agent)
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@nerdev/skillset">
@@ -175,20 +175,21 @@ Restart or reload your agent:
 
 ## What's included
 
-**100 skills in 10 categories:**
+**171 skills in 11 categories:**
 
-- **ui** (50): components, animations, design systems, typography, motion, forms, tables, modals, toasts, command palettes, virtual lists, drawers
+- **ui** (60): components, animations, design systems, typography, motion, forms, tables, modals, toasts, command palettes, virtual lists, drawers
+- **workflow** (28): ship, PR flow, planning, handoff, debugging loops, retros, specs
+- **business** (24): freelancing, startup, outreach, pricing, research, copy, launch, SEO, video, outbound
+- **gtm** (14): ICP, signals, market scan, offer/positioning, outreach prep, lead grading
+- **engineering** (13): TDD, code review, verification, standards, product engineering, domain modeling, senior prompts
+- **quality** (11): debugging, verification, anti-slop, writing quality, review checks
+- **architecture** (7): planning, codebase design, onboarding, research-first, progress guard
 - **backend** (5): API design, auth, database, realtime, security
 - **devops** (4): CI/CD, deployment, testing, performance
-- **architecture** (4): planning, onboarding, research, progress guard
-- **engineering** (7): TDD, code review, verification, standards, product engineering, about-page SOP, senior engineer prompts
-- **quality** (2): anti-slop, writing quality
-- **business** (16): freelancing, startup, decision-maker outreach, fractional CMO, pricing, customer research, copywriting, launch, marketing, video, product messaging, SEO, research pages, internal linking, full-market outbound, content hooks
 - **nerdev** (3): Turborepo + Bun structure, docs/ADRs, plug-and-play architecture
 - **ai-agent** (2): agent docs, context efficiency
-- **workflow** (7): ship, careful, context save/restore, health, learn, office hours
 
-7 skills sync from upstream repos nightly (pinned in `vendor.json`). The remaining 93 are owned outright. You can overlay any synced skill with your own version via `curations/<skill>/overlay/` — your edits survive every sync.
+49 skills sync from 10 upstream repos nightly (pinned in `vendor.json`). The remaining 122 are owned here. You can overlay any synced skill with your own version via `curations/<skill>/overlay/` so your edits survive every sync.
 
 ## License
 

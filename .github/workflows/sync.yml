@@ -30,6 +30,7 @@ jobs:
         run: npm run lint:ste
 
   sync:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -52,7 +53,7 @@ jobs:
           echo "state=$state" >> "$GITHUB_OUTPUT"
 
       - name: Create pull request if changed
-        if: steps.state.outputs.state == 'CHANGED'
+        if: steps.state.outputs.state == 'CHANGED' && github.ref == 'refs/heads/main'
         uses: peter-evans/create-pull-request@v8
         with:
           commit-message: "chore: sync skills from upstreams"
@@ -62,14 +63,11 @@ jobs:
           delete-branch: true
           labels: dependencies
           body: |
-            Upstream skill updates detected. This PR re-vendors the latest
-            versions from:
+            Upstream skill updates detected by `scripts/sync.mjs`.
 
-            - pbakaus/impeccable
-            - Leonxlnx/taste-skill
-            - emilkowalski/skills
+            Review the diff against `vendor.json` and the synced skill folders, then merge.
 
-            Review the diff, then merge. After merge, publish a new version:
+            After merge, publish a new version:
 
             ```
             npm version patch && npm publish

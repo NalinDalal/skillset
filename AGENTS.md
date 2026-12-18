@@ -7,7 +7,7 @@ Read this before changing skillset. It targets coding agents, but applies to hum
 - **Skill**: a folder `skills/<category>/<name>/` with a `SKILL.md` inside. The frontmatter `description` is the API: agents load the skill when the description matches what you asked. A bad description means the skill never fires.
 - **Harness**: the agent host the CLI installs into. Claude Code, OpenCode, Cursor, Codex, Gemini.
 - **Owned skill**: written here, edited directly. The sync script never touches these.
-- **Synced skill**: pulled nightly from an upstream repo, pinned in `vendor.json`. Currently: `ui/impeccable`, `quality/output-skill`, `ui/ask-sonner`, `ui/pick-ui-library`, `ui/prototype`, `quality/unslop`.
+- **Synced skill**: pulled nightly from an upstream repo, pinned in `vendor.json`. See `vendor.json` for the current list and destinations.
 - **Overlay**: your owned version of a synced skill, at `curations/<skill>/overlay/`. It is copied over the vendored file after every sync, so your version always wins.
 - **Vendoring**: the nightly sync that clones upstream, checks the pinned commit, re-copies changed skill folders, bumps `vendor.json`, and opens a PR titled `chore: sync skills from upstreams`.
 - **STE**: sloppy-text lint, `scripts/ste-gate.mjs` + `ste-lint.mjs`. Owned `.md` files must stay under 5.0 violations per 100 words. Em dashes are the most common violation.
@@ -28,7 +28,7 @@ The owned/synced split is the core mechanic. Sync deletes synced skill folders w
 
 ## How and where it is working
 
-`skills/` holds the skills by category (`ui/`, `backend/`, `devops/`, `architecture/`, `engineering/`, `quality/`, `business/`, `nerdev/`, `ai-agent/`, `workflow/`). `curations/<skill>/` holds overlays and `WHY.md`. `vendor.json` pins upstream repos and per-skill hashes. `.github/workflows/sync.yml` runs `scripts/sync.mjs` nightly and opens a sync PR. `scripts/ste-gate.mjs` runs on every push. `bin/skillset.mjs` is the npm CLI (`install`, `list`, `sync`, `--undo`). `opencode.json` registers `./skills` so an agent opened in this repo sees every skill.
+`skills/` holds the skills by category (`ui/`, `workflow/`, `business/`, `gtm/`, `engineering/`, `quality/`, `architecture/`, `backend/`, `devops/`, `nerdev/`, `ai-agent/`). `curations/<skill>/` holds overlays and `WHY.md`. `vendor.json` pins upstream repos and per-skill hashes. `.github/workflows/sync.yml` runs `scripts/sync.mjs` nightly and opens a sync PR. `scripts/ste-gate.mjs` runs on every push. `bin/skillset.mjs` is the npm CLI (`install`, `list`, `sync`, `--undo`). `opencode.json` registers `./skills` so an agent opened in this repo sees every skill.
 
 ## Good vs. bad examples
 

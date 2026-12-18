@@ -1,7 +1,7 @@
 {
   "name": "@nerdev/skillset",
   "version": "0.3.1",
-  "description": "A curated, auto-synced collection of agent skills (design, animation, dev workflow) with a CLI to install them into any harness: Claude Code, OpenCode, Cursor, Codex, Gemini.",
+  "description": "A curated, auto-synced collection of 171 agent skills with a CLI to install them into any harness: Claude Code, OpenCode, Cursor, Codex, Gemini.",
   "type": "module",
   "bin": {
     "skillset": "bin/skillset.mjs"
@@ -18,8 +18,9 @@
     "sync": "node scripts/sync.mjs",
     "list": "node bin/skillset.mjs list",
     "install": "node bin/skillset.mjs install",
+    "test": "node --test scripts/smoke.test.mjs",
     "lint:ste": "node scripts/ste-gate.mjs",
-    "fix:em-dashes": "node fix-em-dashes.mjs"
+    "fix:em-dashes": "node scripts/fix-em-dashes.mjs"
   },
   "keywords": [
     "agent",
