@@ -20,6 +20,12 @@
     "install": "node bin/skillset.mjs install",
     "test": "node --test scripts/smoke.test.mjs",
     "lint:ste": "node scripts/ste-gate.mjs",
+    "lint:docs": "node scripts/ste-lint.mjs --fail-over 8 README.md AGENTS.md",
+    "validate:skills": "node scripts/validate-skills.mjs",
+    "stats:check": "node scripts/update-readme-stats.mjs --check",
+    "stats:update": "node scripts/update-readme-stats.mjs",
+    "check:synced": "node scripts/check-synced-drift.mjs",
+    "check": "npm run lint:ste && npm run lint:docs && npm run validate:skills && npm run stats:check && npm run check:synced && npm test",
     "fix:em-dashes": "node scripts/fix-em-dashes.mjs"
   },
   "keywords": [

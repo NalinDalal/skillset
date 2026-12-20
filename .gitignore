@@ -3,5 +3,7 @@
 node_modules/
 .sync-cache/
 .sync-state
+.sync-report.json
+.sync-report.md
 # private client copy, never published or committed
 /driftlock/

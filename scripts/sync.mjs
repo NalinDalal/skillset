@@ -24,7 +24,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = resolve(process.env.SKILLSET_ROOT || resolve(dirname(fileURLToPath(import.meta.url)), ".."));
 const CACHE_DIR = join(ROOT, ".sync-cache");
 const SKILLS_DIR = join(ROOT, "skills");
 const CURATIONS_DIR = join(ROOT, "curations");
@@ -38,9 +38,17 @@ function sh(cmd, cwd) {
   return execSync(cmd, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 }
 
+function repoUrl(repo) {
+  if (/^(https?:\/\/|file:\/\/|\/)/.test(repo)) return repo;
+  if (!/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(repo)) {
+    throw new Error(`invalid repo format: ${repo} (expected owner/repo)`);
+  }
+  return `https://github.com/${repo}.git`;
+}
+
 function latestCommit(repo) {
   try {
-    return sh(`git ls-remote https://github.com/${repo}.git HEAD`).split(/\s+/)[0];
+    return sh(`git ls-remote ${repoUrl(repo)} HEAD`).split(/\s+/)[0];
   } catch {
     return null;
   }
@@ -67,14 +75,12 @@ function computeSha256(dir) {
 }
 
 function fetchUpstream(name, repo, source) {
-  if (!/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(repo)) {
-    throw new Error(`invalid repo format: ${repo} (expected owner/repo)`);
-  }
+  const url = repoUrl(repo);
   const dir = join(CACHE_DIR, name);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   try {
-    sh(`git clone --depth 1 --filter=blob:none --sparse https://github.com/${repo}.git .`, dir);
+    sh(`git clone --depth 1 --filter=blob:none --sparse ${url} .`, dir);
     sh(`git sparse-checkout set ${source}`, dir);
   } catch (err) {
     throw new Error(`clone failed for ${repo}: ${err.message}`);
@@ -121,6 +127,7 @@ function applySkill(srcDir, skillObj, dry) {
 
 const vendor = JSON.parse(readFileSync(VENDOR_FILE, "utf8"));
 let changed = false;
+const changedUpstreams = [];
 
 for (const upstream of vendor.upstreams) {
   if (onlyRepo && upstream.name !== onlyRepo) continue;
@@ -140,15 +147,37 @@ for (const upstream of vendor.upstreams) {
   const srcDir = fetchUpstream(upstream.name, upstream.repo, upstream.source);
   if (head === upstream.commit) {
     console.log(`↻ ${upstream.name}: restoring missing skill(s): ${missing.map(s => s.dest).join(", ")}`);
+    changed = true;
+    changedUpstreams.push({
+      name: upstream.name,
+      repo: upstream.repo,
+      from: upstream.commit,
+      to: head,
+      skills: missing.map((s) => s.dest),
+      restoredOnly: true,
+    });
   } else {
     console.log(`↻ ${upstream.name}: ${upstream.commit.slice(0, 7)} → ${head.slice(0, 7)}`);
     changed = true;
+    changedUpstreams.push({
+      name: upstream.name,
+      repo: upstream.repo,
+      from: upstream.commit,
+      to: head,
+      skills: upstream.skills.map((s) => s.dest),
+    });
   }
   for (const skillObj of upstream.skills) {
     applySkill(join(srcDir, upstream.source), skillObj, dryRun);
   }
   if (changed && !dryRun) upstream.commit = head;
 }
+
+const report = {
+  changed,
+  dryRun,
+  upstreams: changedUpstreams,
+};
 
 if (changed && !dryRun) {
   writeFileSync(VENDOR_FILE, JSON.stringify(vendor, null, 2) + "\n");
@@ -159,16 +188,32 @@ if (changed && !dryRun) {
   console.log("\nAll upstreams up to date.");
 }
 
-if (!dryRun && existsSync(CURATIONS_DIR)) {
+function renderReportMarkdown(r) {
+  if (!r.changed) return "No upstream skill changes detected.";
+  const lines = ["Upstream skill updates detected by `scripts/sync.mjs`.", "", "## Changed upstreams", ""];
+  for (const u of r.upstreams) {
+    const range = u.from === u.to ? `${u.to.slice(0, 7)}` : `${u.from.slice(0, 7)} → ${u.to.slice(0, 7)}`;
+    lines.push(`- ${u.repo} (${range})${u.restoredOnly ? " [restored missing files]" : ""}`);
+    for (const s of u.skills) lines.push(`  - \`${s}\``);
+  }
+  lines.push("", "Review the diff against `vendor.json` and the synced skill folders, then merge.", "", "After merge, publish a new version:", "", "```", "npm version patch && npm publish", "```");
+  return lines.join("\n") + "\n";
+}
+
+if (!dryRun) {
   const destLookup = Object.fromEntries(
     vendor.upstreams.flatMap((u) => u.skills.map((s) => [s.name, s.dest]))
   );
-  for (const entry of readdirSync(CURATIONS_DIR, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    const dest = destLookup[entry.name];
-    if (!dest || !existsSync(join(SKILLS_DIR, dest))) continue;
-    if (applyCurations(entry.name, join(SKILLS_DIR, dest))) console.log(`◈ ensured curation overlay: ${entry.name}`);
+  if (existsSync(CURATIONS_DIR)) {
+    for (const entry of readdirSync(CURATIONS_DIR, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const dest = destLookup[entry.name];
+      if (!dest || !existsSync(join(SKILLS_DIR, dest))) continue;
+      if (applyCurations(entry.name, join(SKILLS_DIR, dest))) console.log(`◈ ensured curation overlay: ${entry.name}`);
+    }
   }
   writeFileSync(join(ROOT, ".sync-state"), changed ? "CHANGED" : "UP_TO_DATE");
+  writeFileSync(join(ROOT, ".sync-report.json"), JSON.stringify(report, null, 2) + "\n");
+  writeFileSync(join(ROOT, ".sync-report.md"), renderReportMarkdown(report));
 }
 process.exit(0);

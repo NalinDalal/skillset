@@ -29,6 +29,24 @@ jobs:
       - name: STE lint owned skills
         run: npm run lint:ste
 
+      - name: Lint docs prose
+        run: npm run lint:docs
+
+      - name: Validate skill frontmatter and structure
+        run: npm run validate:skills
+
+      - name: Check README/package stats
+        run: npm run stats:check
+
+      - name: Smoke tests
+        run: npm test
+
+      - name: Guard synced skill edits
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch origin ${{ github.base_ref }} --depth=1
+          node scripts/check-synced-drift.mjs --base origin/${{ github.base_ref }}
+
   sync:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -62,13 +80,4 @@ jobs:
           base: main
           delete-branch: true
           labels: dependencies
-          body: |
-            Upstream skill updates detected by `scripts/sync.mjs`.
-
-            Review the diff against `vendor.json` and the synced skill folders, then merge.
-
-            After merge, publish a new version:
-
-            ```
-            npm version patch && npm publish
-            ```
+          body-path: .sync-report.md

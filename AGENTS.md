@@ -5,6 +5,7 @@ Read this before changing skillset. It targets coding agents, but applies to hum
 ## Glossary
 
 - **Skill**: a folder `skills/<category>/<name>/` with a `SKILL.md` inside. The frontmatter `description` is the API: agents load the skill when the description matches what you asked. A bad description means the skill never fires.
+- **Container entrypoint**: a category-level `SKILL.md` that groups child skills (currently `skills/ui/SKILL.md` and `skills/gtm/1st-customer/SKILL.md`). Keep them for in-repo discovery, but the CLI does not install them as leaf skills. New container entrypoints must be added to the allowlist in `scripts/validate-skills.mjs`.
 - **Harness**: the agent host the CLI installs into. Claude Code, OpenCode, Cursor, Codex, Gemini.
 - **Owned skill**: written here, edited directly. The sync script never touches these.
 - **Synced skill**: pulled nightly from an upstream repo, pinned in `vendor.json`. See `vendor.json` for the current list and destinations.
@@ -21,7 +22,7 @@ The owned/synced split is the core mechanic. Sync deletes synced skill folders w
 ## What to never compromise on
 
 1. **Never edit a synced skill folder directly**: the next sync wipes it. Put your version in `curations/<skill>/overlay/` with a `WHY.md`. This is the single rule that loses people the most work.
-2. **Owned prose must pass the STE gate**: run `npm run lint:ste` before committing. The most common failure is em dashes. Write terse, concrete prose and you stay under the threshold.
+2. **Owned prose must pass the STE gate**: run `npm run check` before committing (or at least `npm run lint:ste`). The most common failure is em dashes. Write terse, concrete prose and you stay under the threshold.
 3. **Every skill needs a `name` and a `description`**: the description leads with the exact trigger keywords and says when to use the skill. Without it the loader filters the skill out.
 4. **Do not hand-copy from upstreams**: `scripts/sync.mjs` is the only sanctioned path. A manual copy bypasses `vendor.json` pinning and the curation overlay.
 5. **Keep `bin/skillset.mjs` and `scripts/` runnable**: a broken CLI or sync script breaks `npx skillset install` on every machine that uses this repo.

@@ -129,7 +129,10 @@ function cmdInstall() {
       })
     : all;
   const missing = onlySkills.filter((s) => !all.includes(s) && !allLeaf.includes(s));
-  if (missing.length) console.warn(`  ! unknown skill(s): ${missing.join(", ")}. Skipped\n`);
+  if (missing.length) console.error(`  ! unknown skill(s): ${missing.join(", ")}`);
+  const unknownTargets = targets.filter((t) => !HARNESSES[t]);
+  if (unknownTargets.length) console.error(`  ! unknown target(s): ${unknownTargets.join(", ")} (valid: ${Object.keys(HARNESSES).join(", ")})`);
+  if (missing.length || unknownTargets.length) process.exit(1);
 
   let installed = 0;
   for (const target of targets) {
@@ -146,16 +149,20 @@ function cmdInstall() {
         console.warn(`  ! sanitized skill name: ${leafName} → ${safeSkill}`);
       }
       const dest = join(destBase, safeSkill);
-      if (dry) {
-        console.log(`  ~ ${target}: would install ${skill} → ${dest}`);
-        continue;
-      }
       if (undo) {
+        if (dry) {
+          if (existsSync(dest)) console.log(`  ~ ${target}: would remove ${safeSkill} ← ${dest}`);
+          continue;
+        }
         if (existsSync(dest)) {
           rmSync(dest, { recursive: true, force: true });
           installed++;
           console.log(`  ✗ ${target}: removed ${safeSkill}`);
         }
+        continue;
+      }
+      if (dry) {
+        console.log(`  ~ ${target}: would install ${skill} → ${dest}`);
         continue;
       }
       mkdirSync(destBase, { recursive: true });
