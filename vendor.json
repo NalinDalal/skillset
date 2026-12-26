@@ -3,20 +3,20 @@
     {
       "name": "impeccable",
       "repo": "pbakaus/impeccable",
-      "commit": "c4e8ace6101d33025a047676096752e8d470cc74",
+      "commit": "db524262c0fb5816e768eb54929d5ff7bcd0b143",
       "source": ".opencode/skills",
       "skills": [
         {
           "name": "impeccable",
           "dest": "ui/impeccable",
-          "sha256": "f5b77c71f659984c4e6d102fa571131a22d99e05d92278ca0d3bbec146a30800"
+          "sha256": "573e8905f0fb733fef0cce685b4cbdb5005ae58e1c0cc9f995ceb37223961e4a"
         }
       ]
     },
     {
       "name": "taste-skill",
       "repo": "Leonxlnx/taste-skill",
-      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "commit": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
       "source": "skills",
       "skills": [
         {
@@ -52,7 +52,7 @@
     {
       "name": "pstack",
       "repo": "cursor/plugins",
-      "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052",
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
       "source": "pstack/skills",
       "skills": [
         {
@@ -68,12 +68,12 @@
         {
           "name": "blast-radius",
           "dest": "quality/blast-radius",
-          "sha256": "2e0aad8f34cc3567dd684ba0d6aed918321cd2527887d95240b663444c49c2c7"
+          "sha256": "88b0130e74baf77a6703325b55e15cbdc4914279af38289c36cebaa746428afc"
         },
         {
           "name": "correct",
           "dest": "quality/correct",
-          "sha256": "de993b587055a83a470ef481c6c7b9b03b8c23e2d76d503d00dc790edfe867c1"
+          "sha256": "66c1892db0ed6842d0257e7baf5d734296d1fc5f273630b4ce09233542c072a7"
         },
         {
           "name": "how",
@@ -130,13 +130,13 @@
     {
       "name": "brag",
       "repo": "latent-spaces/brag",
-      "commit": "9768adf0ed262f6459ef9e824b56534385733a5f",
+      "commit": "51a7c5adb8d8dbd766882b12aa35dd167dfa358f",
       "source": "skills",
       "skills": [
         {
           "name": "brag",
           "dest": "business/brag",
-          "sha256": "3ff74e2025a97429733bdb694342cdb1b2a413d2389b86194b8010c41b42e095"
+          "sha256": "c79544d1d6391aaf652bf40a77c212e38b361d6b1074ff9f09dc7709c2f926ef"
         }
       ]
     },
@@ -201,7 +201,7 @@
     {
       "name": "mattpocock-engineering",
       "repo": "mattpocock/skills",
-      "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
       "source": "skills/engineering",
       "skills": [
         {
@@ -212,17 +212,17 @@
         {
           "name": "diagnosing-bugs",
           "dest": "quality/diagnosing-bugs",
-          "sha256": "84a0764dddd7bc294543465210287b9c8afc84561e9476e29af5aa8bfe32c984"
+          "sha256": "225c43ad6d1f59adb6ed456e471076c4b0f0b8ac307220c33960ebe292b12448"
         },
         {
           "name": "domain-modeling",
           "dest": "engineering/domain-modeling",
-          "sha256": "14a6d2e04c43a2ec5a92fa177a263ea5d016f269b0efa428cb95b60424043c9a"
+          "sha256": "fb176eabf26edc2787d3181813607eb6e5032fe2d558e4b4ab8759c8abd85c18"
         },
         {
           "name": "improve-codebase-architecture",
           "dest": "architecture/improve-codebase-architecture",
-          "sha256": "313f4446a01ea683b85defad298883fc45b3e3d026d14dbc0310aaadbe0621a2"
+          "sha256": "bc6dbedfa953cb72dc274a1e19cb7a2a72f5a558b67f3e8ee9bc7fcb001dadc3"
         },
         {
           "name": "research",
@@ -244,13 +244,13 @@
     {
       "name": "mattpocock-productivity",
       "repo": "mattpocock/skills",
-      "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
       "source": "skills/productivity",
       "skills": [
         {
           "name": "grill-me",
           "dest": "workflow/grill-me",
-          "sha256": "d983fc6945c3ac0b1dfdd957c53c1b5f2063f88b49944d595a5729ab3fc1794c"
+          "sha256": "cb4a1d6d6bbaaf1b863955dcc02396726538b6b75fe2b556f5ae022576233a45"
         },
         {
           "name": "grilling",
