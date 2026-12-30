@@ -5,7 +5,7 @@ Read this before changing skillset. It targets coding agents, but applies to hum
 ## Glossary
 
 - **Skill**: a folder `skills/<category>/<name>/` with a `SKILL.md` inside. The frontmatter `description` is the API: agents load the skill when the description matches what you asked. A bad description means the skill never fires.
-- **Container entrypoint**: a category-level `SKILL.md` that groups child skills (currently `skills/ui/SKILL.md` and `skills/gtm/1st-customer/SKILL.md`). Keep them for in-repo discovery, but the CLI does not install them as leaf skills. New container entrypoints must be added to the allowlist in `scripts/validate-skills.mjs`.
+- **Container entrypoint**: a category-level `SKILL.md` that groups child skills (currently `skills/gtm/1st-customer/SKILL.md`). Keep them for in-repo discovery, but the CLI does not install them as leaf skills. New container entrypoints must be added to the allowlist in `scripts/validate-skills.mjs`.
 - **Harness**: the agent host the CLI installs into. Claude Code, OpenCode, Cursor, Codex, Gemini.
 - **Owned skill**: written here, edited directly. The sync script never touches these.
 - **Synced skill**: pulled nightly from an upstream repo, pinned in `vendor.json`. See `vendor.json` for the current list and destinations.

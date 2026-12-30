@@ -17,7 +17,7 @@ skill about visual design loads, this skill wins.
 
 Skills are not standalone — they form a layered pipeline. Run each phase in order; each skill contributes its layer before the next begins.
 
-### Phase 1: Direction & Tokens (ui-core pipeline: refero → design-styles → typography → theme)
+### Phase 1: Direction & Tokens (ui-core pipeline: refero → design-styles → colour → type → theme)
 
 Load in this exact order:
 
@@ -27,27 +27,33 @@ Load in this exact order:
 
 2. **`design-styles`** Phase 1c — Lock one aesthetic from the catalog
    - Output: style family, north star thesis, do/don't rules
-   - *Constrains typography and token generation to prevent drift*
+   - *Constrains palette and token generation to prevent drift*
 
-3. **`typography-picker`** Phase 1b — Type family, fluid scale, wiring
+3. **`ui-theme-picker`** colour pass (step 1e): lock the palette BEFORE any type decision
+   - Output: anchor hue + harmony, one accent, tinted neutrals, semantic roles, light and dark, AA contrast (the palette contract)
+   - *Adobe Color explores hue relationships, Realtime Colors previews on a real interface. Tools suggest, this skill decides and may reject a harmonious palette that fails the UI*
+   - *Existing brand colours are hard constraints. Semantic status colours (success/warning/error/info) are exempt from the one-accent rule*
+
+4. **`typography-picker`** Phase 1b — Type family, fluid scale, wiring
    - Output: type scale CSS variables, font pairing with rationales, variable font wiring
-   - *Feeds into ui-theme-picker token generation*
+   - *Consumes the locked palette; never introduces a colour of its own*
 
-4. **`ui-theme-picker`** Phase 1d — Token output (the single source of truth)
+5. **`ui-theme-picker`** Phase 1d — Token output (the single source of truth)
    - Output: Tailwind config, CSS custom properties, theme provider setup
-   - *Receives type scale from typography-picker, constraints from design-styles*
+   - *Combines the locked palette with type scale from typography-picker, constraints from design-styles*
    - **This is the pipeline's token output — all subsequent skills use these tokens**
 
-5. **`house-style`** = law (philosophy, restraint, no purple slop)
+6. **`house-style`** = law (philosophy, restraint, no purple slop)
    - Enforces: no purple slop, one accent, whitespace over borders/shadows,
      real type hierarchy, bought-not-generated check
 
 **Token budget (constraint, enforced by house-style):**
 - 1 accent color, 1 gray family, 1 radius scale, 1 icon family, 1 stroke weight, 1 motion curve family
+- Semantic status colours are reserved meanings, not decoration: exempt from the accent count
 - To add somewhere, remove elsewhere
 - Tokens light/dark variants from ui-theme-picker output
 
-**Phase 1 complete** — Proceed to Phase 2 when all five sub-phases pass.
+**Phase 1 complete** — Proceed to Phase 2 when all six sub-phases pass.
 
 ### Phase 2: Build the Screen (ui-core orchestrates implementation)
 
@@ -462,6 +468,24 @@ Nothing ships without it. Details in references/verify.md.
   decisions myself. I ask only when it matters.
 - Never ship a screen that fails the gate. Say exactly what fails and
   why, with the fix.
+
+## Persistent context
+
+A `.ui-context.json` file is maintained in the project root across sessions. It tracks:
+
+- Last aesthetic/visual direction
+- Reference sources
+- Locked palette (anchor hue, harmony, accent, neutrals, semantic, contrast)
+- Type scale decisions
+- Theme token configuration
+- Motion conventions used
+- Completed task types and outcomes
+- Files modified in the last session
+- Outstanding issues from last verification
+
+Decisions are reused unless the task explicitly requires changing them. The
+context enables iterative work across sessions without repeating decisions.
+Small requests stay small: a button fix does not re-run the direction pipeline.
 
 ## Origin
 

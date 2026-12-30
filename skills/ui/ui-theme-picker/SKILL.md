@@ -1,12 +1,17 @@
 ---
 name: ui-theme-picker
-description: Use whenever the user is starting a new project/page/component and needs a visual direction. Also use when the user shares a reference site/screenshot they like and wants its techniques identified or recreated, or asks to make an existing UI feel like a real/finished product rather than a template. Any request to build, redesign, polish, refine, or implement a frontend interface should trigger productization thinking. The skill is not only responsible for choosing a visual theme. It is responsible for making the resulting interface feel like a coherent, production-ready product. Asks context questions, matches answers to style families, outputs ready-to-paste tokens and Tailwind config, runs a productization pass (identity, IA, interaction model, component language, signature interaction) so results behave like a designed product, and hands back hand-buildable code for signature interactions. **Connected as Phase 1d of the ui-core pipeline — receives tokens from typography-picker and passes them to impeccable + verify gate.**
+description: Use whenever the user is starting a new project/page/component and needs a visual direction. Also use when the user shares a reference site/screenshot they like and wants its techniques identified or recreated, or asks to make an existing UI feel like a real/finished product rather than a template. Also triggers on "what colours should I use", "pick a colour palette", "colour scheme", "colors for this app", or "make the colours better". Colours are decided first: palette, then type, then style and tokens, in one pass. Any request to build, redesign, polish, refine, or implement a frontend interface should trigger productization thinking. The skill is not only responsible for choosing a visual theme. It is responsible for making the resulting interface feel like a coherent, production-ready product. Asks context questions, matches answers to style families, outputs ready-to-paste tokens and Tailwind config, runs a productization pass (identity, IA, interaction model, component language, signature interaction) so results behave like a designed product, and hands back hand-buildable code for signature interactions. **Connected as the ui-core pipeline's colour pass (step 1e, runs before typography) and its token output (Phase 1d, runs after typography); passes tokens to impeccable + verify gate.**
 ---
 
 # UI Theme Picker
 
 Picks a visual direction for a project by asking a few sharp questions, then hands back
 2-3 concrete, opinionated theme options with copy-pasteable tokens - not vague adjectives.
+
+**Decision order: colour first, then type, then style and tokens.** The palette is
+locked before anything else is chosen, because every later decision inherits it.
+This file runs the whole pass: context, colour, style family, type, tokens,
+signature interaction.
 
 **Default taste target: give the product one memorable product-native idea.** The
 visual and interaction language should emerge from what the product actually is, not
@@ -345,6 +350,68 @@ detail. Treat this as a hard constraint, not a preference, once Tailwind is conf
   scan what was written for stray `.css`/`.module.css` files, new `<style>` blocks, or
   style objects, and flag/fix any found before finishing.
 
+### 1e. Colour pass: decide the palette first, before style and type
+
+Colours are the first decision, not the last entry in a config block. Lock the
+palette here, before style matching (step 2) and before any typography call.
+Everything downstream inherits it.
+
+Explore deliberately instead of free-handing hex values one at a time:
+
+- **Adobe Color** (color.adobe.com): pick one anchor hue, then choose the hue
+  relationship on the wheel: analogous, complementary, triadic, or monochrome.
+  Naming the relationship is what stops a palette from being random swatches.
+- **Realtime Colors** (realtimecolors.com): preview the candidate palette on a
+  real interface (nav, hero, cards, buttons) in light and dark before locking
+  it. Colours that look good as swatches often fail on an actual page.
+
+Tools suggest, you decide. Reject a technically harmonious palette if it fails
+the actual interface: harmony is input, not authority.
+
+Decide in this order:
+
+1. **Anchor hue and relationship**: one hue that is the product's colour, and
+   how every other hue relates to it. Name it in one word: analogous,
+   complementary, triadic, or monochrome.
+2. **One accent**: house-style law. Exactly one accent, used only where it
+   matters. Everything else is anchor tint or neutral. Semantic status colours
+   (success/warning/error/info) are exempt: reserved meanings, not decoration.
+3. **Neutral family**: tinted grays carrying a whisper of the anchor hue, never
+   pure #808080. Full ramp: background, surface, surface-2, border, text,
+   text-muted.
+4. **Semantic roles now, not at build time**: primary, accent, success,
+   warning, danger, info each get a value in this step.
+5. **Light and dark from the start**: both themes designed here. Dark mode is
+   designed, not inverted: lower saturation, adjusted surfaces.
+6. **Contrast check**: text on background and accent on background hit WCAG AA
+   in both themes. Quick ratio check now, or the verify gate fails later.
+
+Output the palette as semantic roles with hex values (HSL triplets only if
+shadcn/HSL was confirmed in step 1a). This output feeds step 4 directly: do not
+re-derive colours there. Emit it as a palette contract so every downstream step
+consumes it instead of inventing a second one:
+
+```yaml
+palette:
+  anchor_hue:
+  harmony:            # analogous | complementary | triadic | monochrome
+  accent:
+  neutral_family:
+  light:    { background:, surface:, text:, border: }
+  dark:     { background:, surface:, text:, border: }
+  semantic: { success:, warning:, error:, info: }
+  contrast: { wcag_target: AA, verified: false }
+```
+
+`contrast.verified` flips to true only after the actual ratio check in item 6,
+never before.
+
+If a brand colour exists, anchor on it: a hard constraint, not a candidate.
+Derive the relationship around it; changing it is a rebrand, so say so.
+If not, infer the anchor from product type and the vibe word. When genuinely
+uncertain between two anchor hues, offer both alongside the style candidates in
+step 3.
+
 ### 2. Map answers to style families
 
 Read `references/styles.md` for the full library (14 style families with rationale,
@@ -355,6 +422,9 @@ tokens, and when each one is a trap). Match on:
 - **Audience** adjusts boldness - technical/developer audiences tolerate (often prefer)
   more rawness and density; consumer/enterprise audiences want more polish and whitespace.
 - **Vibe word**, if given, should dominate over defaults.
+- **The locked palette from 1e constrains the match**: pick families whose
+  character works with that palette, and bend the family's template tokens to
+  the palette, not the reverse.
 
 Pick **2-3 candidates**, not one - always give a real choice, but a narrow, matched one
 (not 14 options). Order them by best-fit first.
@@ -364,6 +434,7 @@ Pick **2-3 candidates**, not one - always give a real choice, but a narrow, matc
 For each candidate, give:
 - Name + one-line description of the feel
 - Why it fits *this* project specifically (not a generic style description)
+- Palette fit: one line on how the locked 1e palette reads in this style
 - One concrete visual anchor (e.g. "think Linear/Vercel docs" or "think Brutalist
   portfolio sites - thick borders, mono type, no shadows")
 
@@ -375,9 +446,11 @@ available, present the 2-3 options as tappable choices rather than prose.
 Once picked (or if the user says "just pick one"), pull the full token set for that
 style from `references/styles.md` and output:
 
-1. **Color palette** - hex values for background/surface/border/text/primary/accent, both
-   light and dark mode if relevant (HSL triplets instead, only if shadcn/HSL was confirmed
-   in step 1a)
+1. **Color palette** - exactly the palette locked in step 1e, as semantic roles:
+   background/surface/border/text/primary/accent, both light and dark mode
+   (HSL triplets instead, only if shadcn/HSL was confirmed in step 1a). Do not
+   re-derive colours here; the style family's template colours bend to this
+   palette.
 2. **Typography** - font pairing (with a real Google Fonts / system stack name) and scale
 3. **Spacing & radius** - the family's characteristic spacing density and border-radius values
 4. **Shadows/elevation** - or explicit "no shadows" if the style calls for flat/bordered

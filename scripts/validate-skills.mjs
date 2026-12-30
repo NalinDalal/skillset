@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const SKILLS = join(ROOT, "skills");
-const ALLOWED_CONTAINERS = new Set(["ui", "gtm/1st-customer"]);
+const ALLOWED_CONTAINERS = new Set(["gtm/1st-customer"]);
 
 function walkDirs(dir, prefix = "") {
   const out = [];

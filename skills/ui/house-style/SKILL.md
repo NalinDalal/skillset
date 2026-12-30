@@ -9,7 +9,7 @@ This skill is how I like things done. It is my voice, not an upstream's. If a
 synced skill says one thing and this says another, this wins.
 
 > **UI/Design skill family:** This skill is the *law* (philosophy/aesthetics). The process skills that implement it:
-> - [`ui`](../ui/SKILL.md): whole UI job (pick direction, design system, build screen, redesign, verify)
+> - [`ui-core`](../ui-core/SKILL.md): whole UI job (pick direction, design system, build screen, redesign, verify)
 > - [`impeccable`](../impeccable/SKILL.md): commands/detectors for audit, polish, animate, etc.
 > - [`motion`](../motion/SKILL.md): whole motion job (name, decide, build, review, audit)
 > - [`pick-ui-library`](../pick-ui-library/SKILL.md): curated library picks for UI primitives

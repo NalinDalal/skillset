@@ -81,6 +81,7 @@ The slash name is the frontmatter `name`, not the folder. Two differ:
 | "make this screen not look templated" | `ui/ui-core` |
 | "what's it called when a popover bounces open" | `ui/motion` |
 | "pick a design direction / theme" | `ui/ui-core`, `ui/house-style` |
+| "what colours should I use / pick a palette / colour scheme" | `ui/ui-theme-picker` |
 | "pick a font / typeface / type scale / text motion" | `ui/typography-picker` |
 | "generate a web/mobile design reference" | `ui/imagegen` |
 | "add a modal / dialog / sheet / popover / menu / select" | `ui/ask-modal` → `ui/ask-base-ui` |

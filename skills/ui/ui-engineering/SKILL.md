@@ -249,7 +249,7 @@ Before ANY code, ask these. One round. Get answers.
 
 ---
 
-## Phase 1: Direction & Tokens (Load `ui` + `house-style`)
+## Phase 1: Direction & Tokens (Load `ui-core` + `house-style`)
 
 1. **\`refero-design\`** Phase 1a — Style research → visual direction + reference lock
    - Output: primary style, preserved traits, token roles, media strategy
@@ -257,23 +257,29 @@ Before ANY code, ask these. One round. Get answers.
 
 2. **\`design-styles\`** Phase 1c — Lock one aesthetic from the catalog
    - Output: style family, north star thesis, do/don't rules
-   - *Constrains typography and token generation to prevent drift*
+   - *Constrains palette and token generation to prevent drift*
 
-3. **\`typography-picker\`** Phase 1b — Type family, fluid scale, wiring
+3. **\`ui-theme-picker\`** colour pass (step 1e): lock the palette BEFORE any type decision
+   - Output: anchor hue + harmony, one accent, tinted neutrals, semantic roles, light and dark, AA contrast (the palette contract)
+   - *Tools suggest, this skill decides: Adobe Color explores hue relationships, Realtime Colors previews on a real UI, and a harmonious palette that fails the interface is rejected*
+   - *Existing brand colours are hard constraints. Semantic status colours (success/warning/error/info) are exempt from the one-accent rule*
+
+4. **\`typography-picker\`** Phase 1b — Type family, fluid scale, wiring
    - Output: type scale CSS variables, font pairing with rationales, variable font wiring
-   - *Feeds into ui-theme-picker token generation*
+   - *Consumes the locked palette; feeds into ui-theme-picker token generation*
 
-4. **\`ui-theme-picker\`** Phase 1d — Token output (the single source of truth)
+5. **\`ui-theme-picker\`** Phase 1d — Token output (the single source of truth)
    - Output: Tailwind config, CSS custom properties, theme provider setup
-   - *Receives type scale from typography-picker, constraints from design-styles*
+   - *Combines the locked palette with type scale from typography-picker, constraints from design-styles*
    - **This is the pipeline's token output — all subsequent skills use these tokens**
 
-5. **\`house-style\`** = law (philosophy, restraint, no purple slop)
+6. **\`house-style\`** = law (philosophy, restraint, no purple slop)
    - Enforces: no purple slop, one accent, whitespace over borders/shadows,
      real type hierarchy, bought-not-generated check
 
 **Token budget (constraint, enforced by house-style):**
 - 1 accent color, 1 gray family, 1 radius scale, 1 icon family, 1 stroke weight, 1 motion curve family
+- Semantic status colours are reserved meanings, not decoration: exempt from the accent count
 - To add somewhere, remove elsewhere
 - Tokens light/dark variants from ui-theme-picker output
 
