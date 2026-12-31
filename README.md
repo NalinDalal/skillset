@@ -1,6 +1,6 @@
 # skillset
 
-**171 agent skills** across 11 categories (UI, workflow, business, GTM, engineering, quality, architecture, backend, devops, nerdev, ai-agent)
+**168 agent skills** across 12 categories (UI, workflow, business, GTM, engineering, quality, architecture, backend, devops, nerdev, ai-agent)
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@nerdev/skillset">
@@ -176,21 +176,22 @@ Restart or reload your agent:
 
 ## What's included
 
-**171 skills in 11 categories:**
+**168 skills in 12 categories:**
 
-- **ui** (60): components, animations, design systems, typography, motion, forms, tables, modals, toasts, command palettes, virtual lists, drawers
+- **ui** (52): components, animations, design systems, typography, motion, forms, tables, modals, toasts, command palettes, virtual lists, drawers
 - **workflow** (28): ship, PR flow, planning, handoff, debugging loops, retros, specs
 - **business** (24): freelancing, startup, outreach, pricing, research, copy, launch, SEO, video, outbound
-- **gtm** (14): ICP, signals, market scan, offer/positioning, outreach prep, lead grading
-- **engineering** (13): TDD, code review, verification, standards, product engineering, domain modeling, senior prompts
+- **gtm** (15): ICP, signals, market scan, offer/positioning, outreach prep, lead grading
+- **engineering** (14): TDD, code review, verification, standards, product engineering, domain modeling, senior prompts
 - **quality** (11): debugging, verification, anti-slop, writing quality, review checks
 - **architecture** (7): planning, codebase design, onboarding, research-first, progress guard
 - **backend** (5): API design, auth, database, realtime, security
 - **devops** (4): CI/CD, deployment, testing, performance
 - **nerdev** (3): Turborepo + Bun structure, docs/ADRs, plug-and-play architecture
 - **ai-agent** (2): agent docs, context efficiency
+- **video** (3): video, animation, stickman films
 
-49 skills sync from 10 upstream repos nightly (pinned in `vendor.json`). The remaining 122 are owned here. You can overlay any synced skill with your own version via `curations/<skill>/overlay/` so your edits survive every sync.
+49 skills sync from 10 upstream repos nightly (pinned in `vendor.json`). The remaining 119 are owned here. You can overlay any synced skill with your own version via `curations/<skill>/overlay/` so your edits survive every sync.
 
 ## License
 
