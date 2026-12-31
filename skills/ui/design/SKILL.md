@@ -21,6 +21,42 @@ stage is active, and only for that stage's decision.
 
 ## The process
 
+## Capability mapping (read these files when the stage is active)
+
+The runtime does not invoke skills automatically. When entering a stage,
+read the listed SKILL.md (and references) explicitly.
+
+| Stage | Capabilities (read on entry) |
+|---|---|
+| 1. Product understanding | product-messaging, product-site |
+| 2. Visual direction | refero-design, design-styles |
+| 3. Colour | ui-theme-picker |
+| 4. Typography | typography-picker |
+| 5. Layout and spacing | house-style, frontend-craftsmanship |
+| 6. Components and interactions | composition-patterns, pick-ui-library, ask-base-ui, ask-rhf, ask-tanstack-table, ask-vaul, ask-virtuoso, ask-cmdk, ask-sonner |
+| 7. Motion | motion, animaxxing, scroll-effects, style-animaxxing, gsap-* (as needed) |
+| 8. Implementation | ui-engineering, react-best-practices, react-native-skills, imagegen, vitepress-docs, email-craft, html-ppt (as relevant) |
+| 9. Polish and verification | impeccable, anti-vibecode, web-design-guidelines, launch-polish, launch-conversion, site-launch-readiness |
+
+Aesthetic presets (design-taste-frontend, rosewell-ui, minimalist-ui, industrial-brutalist-ui, high-end-visual-design, gpt-taste, stitch-design-taste) are optional inputs to stage 2, not stages.
+
+## Stage lifecycle
+
+ENTER STAGE -> read DESIGN.md -> inspect dependencies -> activate capabilities -> explore alternatives -> present recommendation -> wait for feedback -> revise if needed -> receive approval -> lock decision -> update DESIGN.md -> advance.
+
+A stage is not complete until approval is received. Never auto-advance.
+
+## Specific-request entry
+
+- New product: start at stage 1.
+- Redesign: inspect existing UI, diagnose, then enter the earliest relevant stage.
+- Colour only: enter stage 3, respecting locked direction/typography.
+- Typography only: enter stage 4, respecting locked direction/colour.
+- Implementation request: read DESIGN.md, enter stage 8, do not restart direction.
+- Audit: enter stage 9.
+- Resume: read DESIGN.md, find last completed stage, continue from next.
+
+
 Run stages in order. Skip a stage only when the user says so, and record
 the skip in `DESIGN.md`.
 
