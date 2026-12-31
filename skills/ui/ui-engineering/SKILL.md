@@ -1,6 +1,6 @@
 ---
 name: ui-engineering
-description: The complete UI engineering orchestrator. Load when user says "build the FE", "build the UI", "build the frontend", "make the UI", "design the frontend", or any request to build/design a frontend. This skill owns the quality of the interface. It does not wait for design instructions. It makes the decisions, builds the product, and ships finished UI.
+description: Implementation specialist invoked by the design skill during the implementation stage. Builds the approved interface using locked design decisions. Not an entry point; design owns the workflow.
 ---
 
 # UI Engineering: Master Orchestrator

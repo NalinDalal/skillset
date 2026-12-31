@@ -1,6 +1,6 @@
 ---
 name: frontend-craftsmanship
-description: Use when building frontend, designing a screen, improving UI quality, establishing a design system, reverse-engineering premium interfaces, or when the user wants Shipd/Linear/Vercel-level output instead of generic AI slop. Load when the task involves product thinking, visual systems, interaction design, motion, typography, or frontend architecture. This is a core skill: it defines how the user wants frontend built, independent of any single project.
+description: Implementation standards specialist invoked by the design skill. Provides frontend quality rules, interaction states, motion rules, typography standards. Not an entry point; design owns the workflow.
 ---
 
 # Frontend Craftsmanship
