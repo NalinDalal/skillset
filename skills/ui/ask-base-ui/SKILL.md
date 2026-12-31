@@ -1,6 +1,6 @@
 ---
 name: ask-base-ui
-description: Library guide for base-ui: unstyled, accessible primitives (Dialog, Sheet, Popover, Menu, Select, Toast, Tooltip, etc.). Load via ask-modal, ask-toast, ask-drawer pattern skills. Implements the pattern with base-ui primitives.
+description: Library guide for base-ui: unstyled, accessible primitives (Dialog, Sheet, Popover, Menu, Select, Toast, Tooltip, etc.). Load via ask-base-ui, ask-sonner, ask-vaul pattern skills. Implements the pattern with base-ui primitives.
 ---
 
 # Ask Base-UI: Unstyled Accessible Primitives
@@ -394,7 +394,7 @@ import { motion } from 'motion/react'
 
 ## Related Skills
 
-- `ui/ask-modal` - Pattern guide for dialogs/sheets/popovers/menus
-- `ui/ask-toast` - Pattern guide for toasts (recommends Sonner instead)
-- `ui/ask-drawer` - Pattern guide for mobile drawers (recommends Vaul)
+- `ui/ask-base-ui` - Pattern guide for dialogs/sheets/popovers/menus
+- `ui/ask-sonner` - Pattern guide for toasts (recommends Sonner instead)
+- `ui/ask-vaul` - Pattern guide for mobile drawers (recommends Vaul)
 - `ui/ui-engineering` - Master orchestrator

@@ -1,6 +1,6 @@
 ---
 name: ask-gsap
-description: Library guide for GSAP + ScrollTrigger + Lenis: showcase-tier scroll animations, scrub, pin, timelines, text morphing, smooth scroll. Load when animation dial = 3 via ask-animation pattern skill.
+description: Library guide for GSAP + ScrollTrigger + Lenis: showcase-tier scroll animations, scrub, pin, timelines, text morphing, smooth scroll. Load when animation dial = 3 via ask-motion pattern skill.
 ---
 
 # Ask GSAP: Showcase Tier Scroll Animations
@@ -430,6 +430,6 @@ if (prefersReduced) {
 
 ## Related Skills
 
-- `ui/ask-animation` - Pattern guide for all motion
+- `ui/ask-motion` - Pattern guide for all motion
 - `ui/ask-motion` - motion.dev for non-showcase motion
 - `ui/ui-engineering` - Master orchestrator

@@ -1,6 +1,6 @@
 ---
 name: ask-vaul
-description: Library guide for Vaul: accessible drawer/sheet component with gestures, snap points, spring physics. Load via ask-drawer pattern skill.
+description: Library guide for Vaul: accessible drawer/sheet component with gestures, snap points, spring physics. Load via ask-vaul pattern skill.
 ---
 
 # Ask Vaul: Mobile Drawers & Sheets
@@ -285,7 +285,7 @@ import { motion, AnimatePresence } from 'motion/react'
 
 ## Related Skills
 
-- `ui/ask-drawer` - Pattern guide for drawers/sheets
+- `ui/ask-vaul` - Pattern guide for drawers/sheets
 - `ui/ask-base-ui` - Alternative: base-ui Sheet primitive
-- `ui/ask-form` - Forms in drawers
+- `ui/ask-rhf` - Forms in drawers
 - `ui/ui-engineering` - Master orchestrator

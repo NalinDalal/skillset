@@ -11,7 +11,7 @@ see the cmdk skill.
   desktop.
 - Command palette: use when search is a power-user shortcut across the
   whole product. Triggered by ⌘K, not always visible. See
-  ask-command-menu.
+  ask-cmdk.
 - Inline + command palette: both can coexist. Inline is the visible
   entry point. Command palette is the keyboard-accessible expansion.
 - Don't bury inline search inside a dropdown. If search is primary, it

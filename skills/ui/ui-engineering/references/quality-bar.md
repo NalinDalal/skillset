@@ -261,11 +261,11 @@ Every component must pass:
 |-----------|---------|----------|
 | "Make it pop" | "Linear-sharp? Arc-playful? Stripe-gradient?" | One |
 | "Add animations" | Load `motion` → Run Decide phase | Only what passes |
-| "Nice toast" | Load `ask-toast` → `ask-sonner` | `richColors`, action buttons |
-| "Command palette" | Load `ask-command-menu` → `ask-cmdk` | Full keyboard nav |
+| "Nice toast" | Load `ask-sonner` → `ask-sonner` | `richColors`, action buttons |
+| "Command palette" | Load `ask-cmdk` → `ask-cmdk` | Full keyboard nav |
 | "Smooth scroll" | Dial check: if 3 → GSAP+Lenis, else motion.dev | Appropriate lib |
-| "Data table" | Load `ask-table` → `ask-tanstack-table` | Virtualized, sortable |
-| "Form" | Load `ask-form` → `ask-rhf` | Zod schema, server actions |
+| "Data table" | Load `ask-tanstack-table` → `ask-tanstack-table` | Virtualized, sortable |
+| "Form" | Load `ask-rhf` → `ask-rhf` | Zod schema, server actions |
 
 
 ## Quick Reference: Skill Loading Map
@@ -277,14 +277,14 @@ User: "Build the FE/UI"
     │     ├─► house-style (LAW)
     │     ├─► ui (process)
     │     ├─► pick-ui-library (per interaction)
-    │     │     ├─► ask-modal → ask-base-ui
-    │     │     ├─► ask-toast → ask-sonner
-    │     │     ├─► ask-animation → ask-motion (or ask-gsap if dial=3)
-    │     │     ├─► ask-command-menu → ask-cmdk
-    │     │     ├─► ask-form → ask-rhf
-    │     │     ├─► ask-table → ask-tanstack-table
-    │     │     ├─► ask-virtual-list → ask-virtuoso
-    │     │     └─► ask-drawer → ask-vaul
+    │     │     ├─► ask-base-ui → ask-base-ui
+    │     │     ├─► ask-sonner → ask-sonner
+    │     │     ├─► ask-motion → ask-motion (or ask-gsap if dial=3)
+    │     │     ├─► ask-cmdk → ask-cmdk
+    │     │     ├─► ask-rhf → ask-rhf
+    │     │     ├─► ask-tanstack-table → ask-tanstack-table
+    │     │     ├─► ask-virtuoso → ask-virtuoso
+    │     │     └─► ask-vaul → ask-vaul
     │     ├─► motion (name→decide→build→review)
     │     ├─► impeccable (audit→polish→animate→verify)
     │     └─► prototype (optional divergence)

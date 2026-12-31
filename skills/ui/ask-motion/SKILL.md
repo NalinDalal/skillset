@@ -1,6 +1,6 @@
 ---
 name: ask-motion
-description: Library guide for motion.dev (Framer Motion): springs, layout animations, gestures, scroll, AnimatePresence. Load via ask-animation pattern skill. Implements house-style motion rules.
+description: Library guide for motion.dev (Framer Motion): springs, layout animations, gestures, scroll, AnimatePresence. Load via ask-motion pattern skill. Implements house-style motion rules.
 ---
 # Ask Motion , motion.dev (Framer Motion)
 
@@ -330,7 +330,7 @@ import { LazyMotion, domAnimation, m, motion } from 'motion/react'
 
 ## Related Skills
 
-- `ui/ask-animation` - Pattern guide for all motion
+- `ui/ask-motion` - Pattern guide for all motion
 - `ui/ask-gsap` - GSAP + ScrollTrigger + Lenis for showcase tier
 - `ui/ui-engineering` - Master orchestrator
 

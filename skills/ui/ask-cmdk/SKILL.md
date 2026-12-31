@@ -1,6 +1,6 @@
 ---
 name: ask-cmdk
-description: Library guide for cmdk: command palette, fuzzy search, keyboard navigation, groups, async loading. Load via ask-command-menu pattern skill.
+description: Library guide for cmdk: command palette, fuzzy search, keyboard navigation, groups, async loading. Load via ask-cmdk pattern skill.
 ---
 
 # Ask Cmdk: Command Palette (⌘K)
@@ -311,5 +311,5 @@ const recentItems = items.filter(i => recent.includes(i.id))
 
 ## Related Skills
 
-- `ui/ask-command-menu` - Pattern guide for command palettes
+- `ui/ask-cmdk` - Pattern guide for command palettes
 - `ui/ui-engineering` - Master orchestrator

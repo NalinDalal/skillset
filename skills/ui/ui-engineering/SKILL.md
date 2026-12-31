@@ -291,14 +291,14 @@ For EACH interaction needed, invoke `pick-ui-library` to get the right library, 
 
 | Interaction | Pattern Skill | Library Skill |
 |-------------|---------------|---------------|
-| Dialogs, sheets, popovers, menus, selects | `ask-modal` | `ask-base-ui` |
-| Toasts, notifications, loading states | `ask-toast` | `ask-sonner` |
-| Transitions, springs, scroll animations, gestures | `ask-animation` | `ask-motion` |
-| Command palette (⌘K) | `ask-command-menu` | `ask-cmdk` |
-| Forms, validation, server actions | `ask-form` | `ask-rhf` |
-| Data tables, sorting, filtering, virtualization | `ask-table` | `ask-tanstack-table` |
-| Long lists, infinite scroll | `ask-virtual-list` | `ask-virtuoso` |
-| Drawers (mobile sheets) | `ask-drawer` | `ask-vaul` |
+| Dialogs, sheets, popovers, menus, selects | `ask-base-ui` | `ask-base-ui` |
+| Toasts, notifications, loading states | `ask-sonner` | `ask-sonner` |
+| Transitions, springs, scroll animations, gestures | `ask-motion` | `ask-motion` |
+| Command palette (⌘K) | `ask-cmdk` | `ask-cmdk` |
+| Forms, validation, server actions | `ask-rhf` | `ask-rhf` |
+| Data tables, sorting, filtering, virtualization | `ask-tanstack-table` | `ask-tanstack-table` |
+| Long lists, infinite scroll | `ask-virtuoso` | `ask-virtuoso` |
+| Drawers (mobile sheets) | `ask-vaul` | `ask-vaul` |
 
 **Rule:** Never pick a library directly. Always go through `pick-ui-library` → it recommends → load the `ask-*` skill for implementation.
 
@@ -390,14 +390,14 @@ User: "Build the FE/UI"
      ├─► copywriting (marketing copy)
      │
      ├─► pick-ui-library (for each interaction needed)
-     │     ├─► ask-modal → ask-base-ui
-     │     ├─► ask-toast → ask-sonner
-     │     ├─► ask-animation → ask-motion
-     │     ├─► ask-command-menu → ask-cmdk
-     │     ├─► ask-form → ask-rhf
-     │     ├─► ask-table → ask-tanstack-table
-     │     ├─► ask-virtual-list → ask-virtuoso
-     │     └─► ask-drawer → ask-vaul
+     │     ├─► ask-base-ui → ask-base-ui
+     │     ├─► ask-sonner → ask-sonner
+     │     ├─► ask-motion → ask-motion
+     │     ├─► ask-cmdk → ask-cmdk
+     │     ├─► ask-rhf → ask-rhf
+     │     ├─► ask-tanstack-table → ask-tanstack-table
+     │     ├─► ask-virtuoso → ask-virtuoso
+     │     └─► ask-vaul → ask-vaul
      │
      ├─► motion (name → decide → build → review)
      │     └─► scroll-effects (parallax, pinned, stacking, etc.)
@@ -435,11 +435,11 @@ User: "Build the FE/UI"
 |-----------|--------|
 | "Make it pop" | Ask: "Linear-sharp? Arc-playful? Stripe-gradient?" → Pick one |
 | "Add animations" | Load `motion` → Run Decide phase → Build only what passes |
-| "Nice toast" | Load `ask-toast` → `ask-sonner` → Implement with `richColors`, action buttons |
-| "Command palette" | Load `ask-command-menu` → `ask-cmdk` → Full keyboard nav, fuzzy search |
-| "Smooth scroll" | Load `ask-animation` → `ask-motion` → GSAP + Lenis + ScrollTrigger |
-| "Data table" | Load `ask-table` → `ask-tanstack-table` → Virtualized, sortable, filterable |
-| "Form" | Load `ask-form` → `ask-rhf` → Zod schema, server actions, loading states |
+| "Nice toast" | Load `ask-sonner` → `ask-sonner` → Implement with `richColors`, action buttons |
+| "Command palette" | Load `ask-cmdk` → `ask-cmdk` → Full keyboard nav, fuzzy search |
+| "Smooth scroll" | Load `ask-motion` → `ask-motion` → GSAP + Lenis + ScrollTrigger |
+| "Data table" | Load `ask-tanstack-table` → `ask-tanstack-table` → Virtualized, sortable, filterable |
+| "Form" | Load `ask-rhf` → `ask-rhf` → Zod schema, server actions, loading states |
 
 ---
 

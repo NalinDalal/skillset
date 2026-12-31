@@ -1,6 +1,6 @@
 ---
 name: ask-rhf
-description: Library guide for React Hook Form + Zod: performant forms, validation, server actions, field arrays, TypeScript. Load via ask-form pattern skill.
+description: Library guide for React Hook Form + Zod: performant forms, validation, server actions, field arrays, TypeScript. Load via ask-rhf pattern skill.
 ---
 
 # Ask RHF: React Hook Form + Zod
@@ -382,7 +382,7 @@ export function Form<T extends FieldValues>({
 
 ## Related Skills
 
-- `ui/ask-form` - Pattern guide for forms
-- `ui/ask-toast` - Toast feedback on submit
-- `ui/ask-modal` - Form in dialog
+- `ui/ask-rhf` - Pattern guide for forms
+- `ui/ask-sonner` - Toast feedback on submit
+- `ui/ask-base-ui` - Form in dialog
 - `ui/ui-engineering` - Master orchestrator

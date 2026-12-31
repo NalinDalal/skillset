@@ -16,7 +16,7 @@ Eighteen UI checks. Run them before a site goes live. These are the details that
 |---|---|---|
 | 1 | Remove horizontal scrolling | this skill |
 | 2 | Fix broken links | this skill |
-| 3 | Mobile menu | this skill plus ui/ask-drawer |
+| 3 | Mobile menu | this skill plus ui/ask-vaul |
 | 4 | Favicon | this skill |
 | 5 | Fix page titles | engineering/site-launch-readiness |
 | 6 | Add meta descriptions | engineering/site-launch-readiness |
@@ -73,7 +73,7 @@ Minimum viable:
 - Close the menu after a link click.
 - Trap focus inside the open menu.
 
-Owner: this skill. ui/ask-drawer covers drawer patterns.
+Owner: this skill. ui/ask-vaul covers drawer patterns.
 
 ### 4. Favicon
 
@@ -190,7 +190,7 @@ Minimum viable:
 - Auto-dismiss after a few seconds.
 - Keep it accessible to screen readers.
 
-Owner: this skill. ui/ask-toast covers toast patterns.
+Owner: this skill. ui/ask-sonner covers toast patterns.
 
 ### 13. Error messages
 
@@ -311,8 +311,8 @@ Run this before launch. Every box must be checked.
 
 - engineering/site-launch-readiness: SSR, SEO, analytics, legal
 - ui/product-site: page inventory, 404, nav, legal pages
-- ui/ask-drawer: drawer and sheet patterns
-- ui/ask-toast: toast notifications
+- ui/ask-vaul: drawer and sheet patterns
+- ui/ask-sonner: toast notifications
 - business/internal-linking: footer links, money pages
 - devops/performance: image compression, bundle size
 - business/copywriting: titles, headings, messages

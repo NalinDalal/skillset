@@ -1,6 +1,6 @@
 ---
 name: ask-virtuoso
-description: Library guide for Virtuoso: virtualized lists with variable heights, grouping, infinite scroll, smooth scrolling. Load via ask-virtual-list pattern skill.
+description: Library guide for Virtuoso: virtualized lists with variable heights, grouping, infinite scroll, smooth scrolling. Load via ask-virtuoso pattern skill.
 ---
 
 # Ask Virtuoso: Virtualized Lists
@@ -327,6 +327,6 @@ ref.current?.getScrollElement() // HTMLElement
 
 ## Related Skills
 
-- `ui/ask-virtual-list` - Pattern guide for virtual lists
+- `ui/ask-virtuoso` - Pattern guide for virtual lists
 - `ui/ask-tanstack-table` - Virtualized tables
 - `ui/ui-engineering` - Master orchestrator
