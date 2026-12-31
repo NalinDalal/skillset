@@ -1,6 +1,6 @@
 ---
 name: impeccable
-description: "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks. **Connects into ui-core pipeline: Phase 3a (polish) and Phase 3b (verify gate).**"
+description: "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks. **Connects into design pipeline: Phase 3a (polish) and Phase 3b (verify gate).**"
 version: 4.12.0
 user-invocable: true
 argument-hint: "[shape · audit|critique · animate|bolder|colorize|delight|layout|overdrive|quieter|typeset · adapt|clarify|distill · harden|onboard|optimize|polish · init|document|extract|live|generate] [target]"
@@ -47,9 +47,9 @@ Core principles:
 - Scale ambition to the surface's mode (see Modes). Persuade and Experience get full commitment: bold, distinct work with a point of view. On Operate and Read, ambition shows as precision and restraint, and patterns the visitor already knows earn their place.
 - Verify by looking at the rendered result at the sizes it ships at (web: `.opencode/skills/impeccable/scripts/impeccable shot <page>`), and batch the checks: fix what one look shows before looking again.
 
-## Pipeline connection: ui-core Phase 3
+## Pipeline connection: design Phase 3
 
-**Phase 3a — impeccable polish:** Runs after ui-core Phase 2 (build) and before verify gate. Executes `impeccable polish` to detect and fix:
+**Phase 3a — impeccable polish:** Runs after design Phase 2 (build) and before verify gate. Executes `impeccable polish` to detect and fix:
 
 - No purple slop (no purple gradients, no glowing buttons, no oversized rounded cards)
 - Looks bought, not generated (would Apple/Google ship this?)
@@ -62,7 +62,7 @@ Core principles:
 - **No layout-triggering animation** — animates `left`/`top`/`margin`/`padding`/`height` ( triggers reflow); animates property changes that affect surrounding elements' layout
 - **Missing reduced-motion handling** — animation present but no instant-state-change fallback when `prefers-reduce-motion: reduce`; `@media (prefers-reduced-motion: reduce) { ... }` rule not present
 
-**Hook:** Runs after every UI file edit, surfaces findings in real-time. Do not modify `.impeccable/config.json` or `.impeccable/config.local.json` by hand — always go through `impeccable hooks` command. See reference/hooks.md. **This hook runs after every UI file edit in the ui-core workflow, surfacing design issues in real-time before the user continues.**
+**Hook:** Runs after every UI file edit, surfaces findings in real-time. Do not modify `.impeccable/config.json` or `.impeccable/config.local.json` by hand — always go through `impeccable hooks` command. See reference/hooks.md. **This hook runs after every UI file edit in the design workflow, surfacing design issues in real-time before the user continues.**
 
 **Phase 3b — verify gate:** Mandatory before anything ships. Checks:
 
@@ -149,7 +149,7 @@ After init writes PRODUCT.md, resume without rerunning `impeccable context`; ini
 
 **Pin / Unpin:** `.opencode/skills/impeccable/scripts/impeccable pin <pin|unpin> <command>` creates or removes a standalone `/<command>` shortcut. Report the script's result concisely; relay stderr verbatim on error.
 
-**Hooks:** `/impeccable hooks <on|off|status|ignore-rule|ignore-file|ignore-value|reset>` manages the design detector hook for this project (auto-runs the detector after UI file edits and surfaces findings). Load [reference/hooks.md](reference/hooks.md) when the user invokes it with any argument. **This hook runs after every UI file edit in the ui-core workflow, surfacing design issues in real-time before the user continues.**
+**Hooks:** `/impeccable hooks <on|off|status|ignore-rule|ignore-file|ignore-value|reset>` manages the design detector hook for this project (auto-runs the detector after UI file edits and surfaces findings). Load [reference/hooks.md](reference/hooks.md) when the user invokes it with any argument. **This hook runs after every UI file edit in the design workflow, surfacing design issues in real-time before the user continues.**
 
 **Doctor:** `/impeccable doctor` reports and repairs drift between this project's Impeccable artifacts (PRODUCT.md, DESIGN.md and its sidecar, config, surface briefs, the hook) and what this version reads. Load [reference/doctor.md](reference/doctor.md) when the user invokes it, or when they ask what is out of date, stale, or needs refreshing. A `CONTEXT_STALE` directive in Setup's output is the cheap subset of the same report; act on it there per its own instructions rather than running doctor unasked.
 

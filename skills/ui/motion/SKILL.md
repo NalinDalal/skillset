@@ -27,11 +27,11 @@ rebuild.
   communicate state, hierarchy, or action, it's decorative and should be
   removed, not kept for "polish."
 
-> **Related skills:** [`pick-ui-library`](../pick-ui-library/SKILL.md) for motion library recommendations (motion.dev, GSAP). [`ui-core`](../ui-core/SKILL.md) for the full UI process where motion is one phase. Load `house-style` + this skill for motion work; add `ui-core` when motion is part of a broader UI task.
+> **Related skills:** [`pick-ui-library`](../pick-ui-library/SKILL.md) for motion library recommendations (motion.dev, GSAP). [`design`](../design/SKILL.md) for the full UI process where motion is one phase. Load `house-style` + this skill for motion work; add `design` when motion is part of a broader UI task.
 
 > **Reference:** [transitions.dev](http://transitions.dev) — curated collection of copy-paste CSS transitions & micro-interactions. Use for inspiration and ready-made snippets that follow the rules above.
 
-> **Connected in pipeline:** Motion is Phase 2c. ui-core selects motion patterns during build; impeccable detects anti-patterns in real-time; verify gate checks motion at breakpoints and reduced motion.
+> **Connected in pipeline:** Motion is Phase 2c. design selects motion patterns during build; impeccable detects anti-patterns in real-time; verify gate checks motion at breakpoints and reduced motion.
 
 ## Motion Patterns Cookbook
 

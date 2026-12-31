@@ -1,6 +1,6 @@
 ---
 name: typography-picker
-description: Use whenever a project needs a type direction - font pairing, type scale, or text motion - separate from or alongside overall theme/color work. Trigger on "what font should I use", "pick a typeface", "how should headings look", "font pairing", "make the typography feel more premium/editorial/bold", "add a text animation/effect", "the type looks generic/default", or any new build before a font choice is locked in. Also use when a reference site's typography ("their headlines look amazing") should be analyzed and adapted, not cloned. Asks a few sharp questions, then hands back a concrete pairing with real family names, a fluid type scale, next/font wiring, and - if wanted - one hand-buildable text-motion effect. Companion to ui-theme-picker: that skill owns color/theme/component language, this one owns everything about type. Connects into ui-core pipeline as Phase 1b: runs after the colour pass (ui-theme-picker step 1e), constrained by the locked palette.
+description: Use whenever a project needs a type direction - font pairing, type scale, or text motion - separate from or alongside overall theme/color work. Trigger on "what font should I use", "pick a typeface", "how should headings look", "font pairing", "make the typography feel more premium/editorial/bold", "add a text animation/effect", "the type looks generic/default", or any new build before a font choice is locked in. Also use when a reference site's typography ("their headlines look amazing") should be analyzed and adapted, not cloned. Asks a few sharp questions, then hands back a concrete pairing with real family names, a fluid type scale, next/font wiring, and - if wanted - one hand-buildable text-motion effect. Companion to ui-theme-picker: that skill owns color/theme/component language, this one owns everything about type. Connects into design pipeline as Phase 1b: runs after the colour pass (ui-theme-picker step 1e), constrained by the locked palette.
 ---
 
 # Typography Picker
@@ -11,7 +11,7 @@ copy-pasteable code - never "use a nice sans-serif."
 
 ## How this connects in the pipeline
 
-**Phase 1b of ui-core:** Runs after the colour pass (`ui-theme-picker` step 1e, palette locked) and before token output (`ui-theme-picker` Phase 1d). The locked palette constrains type choices; never introduce a colour here.
+**Phase 1b of design:** Runs after the colour pass (`ui-theme-picker` step 1e, palette locked) and before token output (`ui-theme-picker` Phase 1d). The locked palette constrains type choices; never introduce a colour here.
 
 **Order in pipeline:**
 1. `refero-design` — style research → visual direction
@@ -107,7 +107,7 @@ Typography." Apply these to every output:
 12. **Use the right dash.** Hyphen for compound terms (check-in, money-back). En
     dash for ranges (1926-2017, pages 37-61). No em dash: this repo bans them in
     prose and a full stop does the same job. Copy rules in
-    `ui-core/references/copy.md` outrank this one.
+    `design/references/copy.md` outrank this one.
 
 **Calvez wrap-up:** Don't nerd over typefaces, just pick one. Think in blocks. Align
 with your eyes. Hierarchy first. Use contrast. Fine-tune with spacing. And voilà.

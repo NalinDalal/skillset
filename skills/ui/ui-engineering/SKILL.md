@@ -249,11 +249,11 @@ Before ANY code, ask these. One round. Get answers.
 
 ---
 
-## Phase 1: Direction & Tokens (Load `ui-core` + `house-style`)
+## Phase 1: Direction & Tokens (Load `design` + `house-style`)
 
 1. **\`refero-design\`** Phase 1a — Style research → visual direction + reference lock
    - Output: primary style, preserved traits, token roles, media strategy
-   - *ui-core requires this before any visual decisions*
+   - *design requires this before any visual decisions*
 
 2. **\`design-styles\`** Phase 1c — Lock one aesthetic from the catalog
    - Output: style family, north star thesis, do/don't rules
@@ -371,7 +371,7 @@ User: "Build the FE/UI"
      │
      ├─► house-style (LAW: always loaded)
      │
-     ├─► ui-core (process: direction → system → build → verify)
+     ├─► design (process: direction → system → build → verify)
      │
      ├─► refero-design (research-first direction, reference grounding)
      │
@@ -471,13 +471,13 @@ Every deliverable:
 - `references/floating-actions.md`: FAB when-to-use, single vs speed-dial, placement, conflicts
 - `references/card-patterns.md`: Card subtypes, elevation, clickable hit area, grid vs list
 - `references/tailwind-architecture.md`: v3 vs v4, @theme vs theme.extend, token naming, dark-mode wiring
-- `skills/ui/ui-core/references/build.md`: Anti-slop tells, hero rules, layout rules, typography, content, icons/imagery/motion, charts, testimonials, whitespace, type scale, color semantics, component states, icons, forms, loading, skeletons, i18n, composition, keyboard shortcuts, toasts, errors, performance, mobile, badges, empty states
-- `skills/ui/ui-core/references/verify.md`: Finish gate, accessibility, dark mode, responsive, forms, loading, states, tokens, i18n, performance, mobile, notifications, empty states
-- `skills/ui/ui-core/references/system.md`: Constraint budget, color, type, scale, spacing, radius, shadows, components, dark mode, responsive, accessibility, motion, iconography, DESIGN.md template
-- `skills/ui/ui-core/references/accessibility.md`: Color contrast, focus management, ARIA, keyboard, screen reader
-- `skills/ui/ui-core/references/responsive.md`: Breakpoints, reflow vs resize, container queries, touch targets, density shifts
-- `skills/ui/ui-core/references/dark-mode.md`: CSS variables, Tailwind strategy, system preference, color adjustments, edge cases
-- `skills/ui/ui-core/references/copy.md`: Voice, CTAs, error messages, labels, micro-copy tone
-- `skills/ui/ui-core/references/direction.md`: Context questions, style families, token output, refine mode, signature interaction, productization pass
-- `skills/ui/ui-core/references/styles.md`: Minimalist and brutalist style recipes
-- `skills/ui/ui-core/references/redesign.md`: Workflow, feel contract, audit, priority order, product-quality pass
+- `skills/ui/design/references/build.md`: Anti-slop tells, hero rules, layout rules, typography, content, icons/imagery/motion, charts, testimonials, whitespace, type scale, color semantics, component states, icons, forms, loading, skeletons, i18n, composition, keyboard shortcuts, toasts, errors, performance, mobile, badges, empty states
+- `skills/ui/design/references/verify.md`: Finish gate, accessibility, dark mode, responsive, forms, loading, states, tokens, i18n, performance, mobile, notifications, empty states
+- `skills/ui/design/references/system.md`: Constraint budget, color, type, scale, spacing, radius, shadows, components, dark mode, responsive, accessibility, motion, iconography, DESIGN.md template
+- `skills/ui/design/references/accessibility.md`: Color contrast, focus management, ARIA, keyboard, screen reader
+- `skills/ui/design/references/responsive.md`: Breakpoints, reflow vs resize, container queries, touch targets, density shifts
+- `skills/ui/design/references/dark-mode.md`: CSS variables, Tailwind strategy, system preference, color adjustments, edge cases
+- `skills/ui/design/references/copy.md`: Voice, CTAs, error messages, labels, micro-copy tone
+- `skills/ui/design/references/direction.md`: Context questions, style families, token output, refine mode, signature interaction, productization pass
+- `skills/ui/design/references/styles.md`: Minimalist and brutalist style recipes
+- `skills/ui/design/references/redesign.md`: Workflow, feel contract, audit, priority order, product-quality pass

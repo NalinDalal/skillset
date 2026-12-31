@@ -7,7 +7,7 @@ description: Use when building frontend, designing a screen, improving UI qualit
 
 Purpose: enforce a specific standard for frontend quality across any project. Product-first thinking, design-system discipline, interaction states, motion rules, typography standards, reverse-engineering practice, and AI workflow for shipping polished interfaces.
 
-> This is one of the user's core skills. It defines how the user wants frontend built, independent of any single project. See also `house-style` for philosophy/restraint rules, `ui/ui-core` for the build process, `ui/motion` for motion implementation, `ui/typography-picker` for type direction, and `ui/impeccable` for audit/verify commands.
+> This is one of the user's core skills. It defines how the user wants frontend built, independent of any single project. See also `house-style` for philosophy/restraint rules, `ui/design` for the build process, `ui/motion` for motion implementation, `ui/typography-picker` for type direction, and `ui/impeccable` for audit/verify commands.
 
 ## Core principles
 
@@ -455,7 +455,7 @@ Before shipping any frontend work:
 For implementation, refer to:
 
 - `ui/house-style`: The law (philosophy, restraint, no purple slop)
-- `ui/ui-core`: The process (pick direction, design system, build screen, verify)
+- `ui/design`: The process (pick direction, design system, build screen, verify)
 - `ui/motion`: The motion job (name, decide, build, review, audit)
 - `ui/typography-picker`: Font pairing, type scale, text motion
 - `ui/impeccable`: Commands/detectors for audit, polish, animate, verify

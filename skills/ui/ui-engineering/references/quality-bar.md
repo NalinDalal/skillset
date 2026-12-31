@@ -289,5 +289,5 @@ User: "Build the FE/UI"
     │     ├─► impeccable (audit→polish→animate→verify)
     │     └─► prototype (optional divergence)
     │
-    └─► References: quality-bar + tokens + motion-recipes + component-checklist + navigation + search + pagination + progress-indicators + avatars + overlays + floating-actions + card-patterns + tailwind-architecture + ui-core (build, verify, system, accessibility, responsive, dark-mode, copy, direction, styles, redesign)
+    └─► References: quality-bar + tokens + motion-recipes + component-checklist + navigation + search + pagination + progress-indicators + avatars + overlays + floating-actions + card-patterns + tailwind-architecture + design (build, verify, system, accessibility, responsive, dark-mode, copy, direction, styles, redesign)
 ```

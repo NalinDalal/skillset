@@ -1,7 +1,7 @@
 # Card patterns
 
 Rules for card subtypes, elevation, and layout. For card anti-patterns,
-see ui-core/references/build.md.
+see design/references/build.md.
 
 ## Card subtypes
 
@@ -26,7 +26,7 @@ see ui-core/references/build.md.
   list or table. Shadow on dense cards creates visual noise.
 - No card: use when the content doesn't need grouping. A single text
   block doesn't need a card wrapper.
-- Dark mode: eliminate shadow, use border. See ui-core/references/
+- Dark mode: eliminate shadow, use border. See design/references/
   dark-mode.md.
 
 ## Clickable card hit area

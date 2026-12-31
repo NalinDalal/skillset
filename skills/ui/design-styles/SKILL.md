@@ -8,17 +8,17 @@ description: "Design style catalog: minimalism, maximalism, Swiss design, brutal
 
 ## What this skill owns
 
-A catalog of design styles. **Selected in Phase 1c of the ui-core pipeline** — before typography and token generation. Use it to pick a visual direction. Pair it with ui/ui-theme-picker for tokens and ui/refero-design for reference-locked direction.
+A catalog of design styles. **Selected in Phase 1c of the design pipeline** — before typography and token generation. Use it to pick a visual direction. Pair it with ui/ui-theme-picker for tokens and ui/refero-design for reference-locked direction.
 
 ## How to use this catalog (in the pipeline)
 
-**Step 1 — Phase 1c of ui-core:** Pick 2-3 candidate styles from the list.
+**Step 1 — Phase 1c of design:** Pick 2-3 candidate styles from the list.
 
 **Step 2 — Check "avoid" notes:** Rule out bad fits for the product type.
 
 **Step 3 — Lock one style:** Stay consistent. Do not average multiple styles into a safe middle.
 
-**Step 4 — Output to ui-core:** Provide the style family name, north star visual thesis, and do/don't rules. ui-core uses this to constrain the token generation and prevent drift.
+**Step 4 — Output to design:** Provide the style family name, north star visual thesis, and do/don't rules. design uses this to constrain the token generation and prevent drift.
 
 ## The styles
 
@@ -198,7 +198,7 @@ Best for: craft, wellness, slow brands. Avoid for tech-forward products.
 
 ## Pipeline integration rules
 
-**ui-core Phase 1c locks exactly one style** before proceeding to:
+**design Phase 1c locks exactly one style** before proceeding to:
 - typography-picker (Phase 1b — but refero-design Phase 1a runs first)
 - ui-theme-picker token generation (Phase 1d)
 - anti-vibecode review (Phase 2a)

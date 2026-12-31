@@ -1,7 +1,7 @@
 # Progress indicators
 
 Rules for choosing and implementing progress indicators. For skeleton
-and spinner patterns, see ui-core/references/build.md.
+and spinner patterns, see design/references/build.md.
 
 ## Determinate vs indeterminate
 
@@ -55,9 +55,9 @@ and spinner patterns, see ui-core/references/build.md.
 ## Skeleton vs spinner vs progress bar
 
 - Skeleton: use when the content shape is known and the load is fast
-  (under 2s). See ui-core/references/build.md.
+  (under 2s). See design/references/build.md.
 - Spinner: use when the duration is unknown or the load is full-page.
-  See ui-core/references/build.md.
+  See design/references/build.md.
 - Progress bar: use when the progress is measurable. Do not use a
   spinner when you can show a bar.
 - Do not show all three together. Pick one per loading state.

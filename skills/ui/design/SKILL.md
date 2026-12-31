@@ -1,5 +1,5 @@
 ---
-name: ui-core
+name: design
 description: The whole UI job in one skill: pick the direction, design the system, build the screen, redesign or audit an existing one, verify it before ship. Use when starting a new page or project, choosing a theme or visual direction, building a screen, or upgrading an existing UI. This skill owns the quality of the interface. It makes design decisions autonomously and ships product-ready UI. house-style is the law; impeccable has the commands; this file is the process.
 ---
 
@@ -17,13 +17,13 @@ skill about visual design loads, this skill wins.
 
 Skills are not standalone — they form a layered pipeline. Run each phase in order; each skill contributes its layer before the next begins.
 
-### Phase 1: Direction & Tokens (ui-core pipeline: refero → design-styles → colour → type → theme)
+### Phase 1: Direction & Tokens (design pipeline: refero → design-styles → colour → type → theme)
 
 Load in this exact order:
 
 1. **`refero-design`** Phase 1a — Style research → visual direction + reference lock
    - Output: primary style, preserved traits, token roles, media strategy
-   - *ui-core requires this before any visual decisions*
+   - *design requires this before any visual decisions*
 
 2. **`design-styles`** Phase 1c — Lock one aesthetic from the catalog
    - Output: style family, north star thesis, do/don't rules
@@ -55,7 +55,7 @@ Load in this exact order:
 
 **Phase 1 complete** — Proceed to Phase 2 when all six sub-phases pass.
 
-### Phase 2: Build the Screen (ui-core orchestrates implementation)
+### Phase 2: Build the Screen (design orchestrates implementation)
 
 **2a. anti-vibecode review** — Check against 30 anti-patterns:
 - Run after first draft, before motion pattern selection
@@ -70,9 +70,9 @@ Load in this exact order:
 - Validate reduced motion: the same interaction provides instant state change when `prefers-reduce-motion: reduce`
 - **One motion per event**: only the element carrying the change animates; rest update instantly
 - Output: selected pattern name, CSS/snippets, accessibility notes
-- *ui-core records the selected pattern before proceeding to build*
+- *design records the selected pattern before proceeding to build*
 
-**2c. ui-core build** — Implement the screen:
+**2c. design build** — Implement the screen:
 - Use tokens from ui-theme-picker (palette, type, spacing, radius, shadow)
 - Use typography from typography-picker (type scale, variable font wiring)
 - Use motion from motion skill (animations wired during build, using selected cookbook pattern)

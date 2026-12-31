@@ -2,7 +2,7 @@
 
 Rules for Tailwind v3 vs v4 strategy, token architecture, and
 implementation conventions. For dark-mode token wiring, see
-ui-core/references/dark-mode.md.
+design/references/dark-mode.md.
 
 ## v3 vs v4 strategy
 
@@ -51,7 +51,7 @@ ui-core/references/dark-mode.md.
   values in `:root` and `.dark`.
 - v3: `darkMode: 'class'` with `dark:` variants on token utilities, or
   CSS variables with `@apply`.
-- See ui-core/references/dark-mode.md for color adjustment rules.
+- See design/references/dark-mode.md for color adjustment rules.
 
 ## Implementation conventions
 
@@ -61,7 +61,7 @@ ui-core/references/dark-mode.md.
 - Variant composition: use `group` and `peer` for hover/focus states
   that depend on parent or sibling. Don't duplicate state logic.
 - Responsive: mobile-first. `md:`, `lg:`, `xl:` for breakpoints. See
-  ui-core/references/responsive.md.
+  design/references/responsive.md.
 - State: `hover:`, `focus:`, `active:`, `disabled:`, `data-*:` for
   component states. Don't use arbitrary state selectors.
 - Plugins: use `@tailwindcss/forms`, `@tailwindcss/typography` only

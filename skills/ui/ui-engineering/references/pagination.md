@@ -2,7 +2,7 @@
 
 Rules for choosing between numbered pagination, "load more", and
 infinite scroll. For infinite-scroll implementation details, see
-ui-core/references/build.md.
+design/references/build.md.
 
 ## Decision criteria
 
@@ -14,7 +14,7 @@ ui-core/references/build.md.
   the list.
 - Infinite scroll: use when the content is a continuous feed (social,
   notifications) and the user is consuming, not searching. See
-  ui-core/references/build.md for implementation rules.
+  design/references/build.md for implementation rules.
 - Don't mix: choose one pattern per list. A list with both "load more"
   and infinite scroll is confusing.
 
