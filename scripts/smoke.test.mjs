@@ -18,7 +18,7 @@ test("list excludes container dirs that also contain child skills", () => {
   assert.match(out, /skillset: \d+ skills/);
   assert.doesNotMatch(out, /^  ui\s/m);
   assert.doesNotMatch(out, /^  gtm\/1st-customer\s/m);
-  assert.match(out, /^  ui\/ui-core\s/m);
+  assert.match(out, /^  ui\/design\s/m);
   assert.match(out, /^  gtm\/1st-customer\/first-customer-finder\s/m);
 });
 
@@ -28,7 +28,7 @@ test("install --dry-run installs leaf skill names without collisions", () => {
   assert.ok(destinations.length > 100);
   const leaves = destinations.map((d) => d.split("/").pop());
   assert.equal(new Set(leaves).size, leaves.length);
-  assert.ok(leaves.includes("ui-core"));
+  assert.ok(leaves.includes("design"));
   assert.ok(!leaves.includes("ui"));
 });
 

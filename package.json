@@ -1,7 +1,7 @@
 {
     "name": "@nerdev/skillset",
     "version": "0.4",
-    "description": "A curated, auto-synced collection of 168 agent skills with a CLI to install them into any harness: Claude Code, OpenCode, Cursor, Codex, Gemini.",
+    "description": "A curated, auto-synced collection of 167 agent skills with a CLI to install them into any harness: Claude Code, OpenCode, Cursor, Codex, Gemini.",
     "type": "module",
     "bin": {
         "skillset": "bin/skillset.mjs"
