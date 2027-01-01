@@ -83,14 +83,14 @@ The slash name is the frontmatter `name`, not the folder. One differs:
 | "what colours should I use / pick a palette / colour scheme" | `ui/ui-theme-picker` |
 | "pick a font / typeface / type scale / text motion" | `ui/typography-picker` |
 | "generate a web/mobile design reference" | `ui/imagegen` |
-| "add a modal / dialog / sheet / popover / menu / select" | `ui/ask-modal` → `ui/ask-base-ui` |
-| "add a toast / notification / loading state" | `ui/ask-toast` → `ui/ask-sonner` |
-| "add animations / transitions / motion" | `ui/ask-animation` → `ui/ask-motion` |
-| "build a form with validation" | `ui/ask-form` → `ui/ask-rhf` |
-| "build a data table / sorting / filtering" | `ui/ask-table` → `ui/ask-tanstack-table` |
-| "add a command palette / ⌘K" | `ui/ask-command-menu` → `ui/ask-cmdk` |
-| "build a virtual list / infinite scroll / feed / chat" | `ui/ask-virtual-list` → `ui/ask-virtuoso` |
-| "add a mobile drawer / bottom sheet" | `ui/ask-drawer` → `ui/ask-vaul` |
+| "add a modal / dialog / sheet / popover / menu / select" | `ui/ask-base-ui` |
+| "add a toast / notification / loading state" | `ui/ask-sonner` |
+| "add animations / transitions / motion" | `ui/ask-motion` |
+| "build a form with validation" | `ui/ask-rhf` |
+| "build a data table / sorting / filtering" | `ui/ask-tanstack-table` |
+| "add a command palette / ⌘K" | `ui/ask-cmdk` |
+| "build a virtual list / infinite scroll / feed / chat" | `ui/ask-virtuoso` |
+| "add a mobile drawer / bottom sheet" | `ui/ask-vaul` |
 | "what pages does my product site need" | `ui/product-site` |
 | "write my landing page / hero copy / value prop" | `ui/product-messaging` |
 
