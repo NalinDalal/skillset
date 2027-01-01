@@ -1,6 +1,6 @@
 # skillset
 
-**168 agent skills** across 12 categories (UI, workflow, business, GTM, engineering, quality, architecture, backend, devops, nerdev, ai-agent)
+**167 agent skills** across 12 categories (UI, workflow, business, GTM, engineering, quality, architecture, backend, devops, nerdev, ai-agent)
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@nerdev/skillset">
@@ -62,12 +62,11 @@ Two other ways in, neither requiring the name:
 - **Ask for the behavior.** "should we build this" loads `engineering/product-engineering` on description match alone.
 - **Name it in prose.** "use the product-engineering skill" forces the load when the automatic match picks a neighbour.
 
-The slash name is the frontmatter `name`, not the folder. Two differ:
+The slash name is the frontmatter `name`, not the folder. One differs:
 
 | Slash name | Folder |
 |---|---|
 | `/full-output-enforcement` | `quality/output-skill` |
-| `/ui-core` | `ui/ui-core` |
 
 `output-skill` is synced from upstream, which ships that name in its own frontmatter, so the mismatch is upstream's and survives every sync.
 
@@ -78,9 +77,9 @@ The slash name is the frontmatter `name`, not the folder. Two differ:
 | You say | Skill fires |
 |---|---|
 | "build the FE / build the frontend / design the UI" | `ui/ui-engineering` |
-| "make this screen not look templated" | `ui/ui-core` |
+| "make this screen not look templated" | `ui/design` |
 | "what's it called when a popover bounces open" | `ui/motion` |
-| "pick a design direction / theme" | `ui/ui-core`, `ui/house-style` |
+| "pick a design direction / theme" | `ui/design`, `ui/house-style` |
 | "what colours should I use / pick a palette / colour scheme" | `ui/ui-theme-picker` |
 | "pick a font / typeface / type scale / text motion" | `ui/typography-picker` |
 | "generate a web/mobile design reference" | `ui/imagegen` |
@@ -176,7 +175,7 @@ Restart or reload your agent:
 
 ## What's included
 
-**168 skills in 12 categories:**
+**167 skills in 12 categories:**
 
 - **ui** (52): components, animations, design systems, typography, motion, forms, tables, modals, toasts, command palettes, virtual lists, drawers
 - **workflow** (28): ship, PR flow, planning, handoff, debugging loops, retros, specs
@@ -187,11 +186,11 @@ Restart or reload your agent:
 - **architecture** (7): planning, codebase design, onboarding, research-first, progress guard
 - **backend** (5): API design, auth, database, realtime, security
 - **devops** (4): CI/CD, deployment, testing, performance
-- **nerdev** (3): Turborepo + Bun structure, docs/ADRs, plug-and-play architecture
+- **nerdev** (2): Turborepo + Bun structure, docs/ADRs, plug-and-play architecture
 - **ai-agent** (2): agent docs, context efficiency
 - **video** (3): video, animation, stickman films
 
-49 skills sync from 10 upstream repos nightly (pinned in `vendor.json`). The remaining 119 are owned here. You can overlay any synced skill with your own version via `curations/<skill>/overlay/` so your edits survive every sync.
+49 skills sync from 10 upstream repos nightly (pinned in `vendor.json`). The remaining 118 are owned here. You can overlay any synced skill with your own version via `curations/<skill>/overlay/` so your edits survive every sync.
 
 ## License
 
